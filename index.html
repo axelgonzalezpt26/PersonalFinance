@@ -84,7 +84,6 @@
             <ul id="transactionList"></ul>
         </div>
 
-        <!-- Modal transacciones -->
         <div id="modal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
@@ -108,7 +107,6 @@
             </div>
         </div>
 
-        <!-- Modal ajustes -->
         <div id="settingsModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeSettings">&times;</span>
@@ -124,14 +122,13 @@
                         <option value="fr">Français</option>
                         <option value="it">Italiano</option>
                     </select>
-                    <label>Código secreto</label>
-                    <input type="password" id="secretCode" placeholder="Escribe el código">
+                    <label>Tu código secreto</label>
+                    <input type="password" id="secretCode" placeholder="Elige o escribe tu código">
                     <button type="submit" id="saveSettingsBtn">Guardar</button>
                 </form>
             </div>
         </div>
 
-        <!-- Modal Patrimonio (secreto) -->
         <div id="cryptoModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeCrypto">&times;</span>
@@ -157,8 +154,8 @@
         let cryptos = JSON.parse(localStorage.getItem('cryptos')) || [];
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || 'es';
+        let secretCode = localStorage.getItem('secretCode') || '';
         let currentDate = new Date();
-        const SECRET = "cripto";
 
         const translations = {
             es: { greeting: "Hola {name}, tu balance actual", greetingNoName: "Hola, tu balance actual", income: "Ingresos", expense: "Gastos", balance: "Balance", transactions: "Transacciones", noTransactions: "No hay transacciones este mes", addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto", amount: "Monto", category: "Categoría", description: "Descripción", date: "Fecha", save: "Guardar", settings: "Ajustes", yourName: "Tu nombre", language: "Idioma", balanceAlert: "El balance se calcula automáticamente", months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"] },
@@ -306,14 +303,30 @@
             e.preventDefault();
             userName = document.getElementById('userName').value.trim();
             currentLang = document.getElementById('language').value;
-            const code = document.getElementById('secretCode').value;
+            const enteredCode = document.getElementById('secretCode').value.trim();
+
             localStorage.setItem('userName', userName);
             localStorage.setItem('language', currentLang);
-            settingsModal.classList.remove('active');
-            if (code === SECRET) {
+
+            // Si no hay código guardado y el usuario escribe uno, lo guarda como nuevo código
+            if (!secretCode && enteredCode) {
+                secretCode = enteredCode;
+                localStorage.setItem('secretCode', secretCode);
+                alert('Código secreto guardado. Úsalo para entrar al Patrimonio.');
+            }
+            // Si ya hay código y coincide, abre el patrimonio
+            else if (secretCode && enteredCode === secretCode) {
                 renderCryptos();
                 cryptoModal.classList.add('active');
             }
+            // Si escribe un código diferente al guardado, lo actualiza (opcional)
+            else if (enteredCode && enteredCode !== secretCode) {
+                secretCode = enteredCode;
+                localStorage.setItem('secretCode', secretCode);
+                alert('Código secreto actualizado.');
+            }
+
+            settingsModal.classList.remove('active');
             refresh();
         });
 
