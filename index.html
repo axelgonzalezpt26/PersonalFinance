@@ -3,30 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mis Cuentas - Admin Mensual</title>
+    <title>Mis Cuentas</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background: #f5f7fa; color: #333; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+            background: #111 url('fondo.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(8px) grayscale(1);
+            -webkit-backdrop-filter: blur(8px) grayscale(1);
+            z-index: -1;
+        }
         .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 40px; min-height: 100vh; }
-        header { text-align: center; margin-bottom: 10px; position: relative; }
-        header h1 { font-size: 1.8rem; margin-bottom: 6px; color: #2c3e50; }
-        .greeting { font-size: 1.05rem; color: #555; margin-bottom: 14px; font-weight: 500; }
-        .settings-btn { position: absolute; top: 0; right: 0; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #7f8c8d; }
-        .month-selector { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 1.2rem; font-weight: 600; }
-        .month-selector button { background: #3498db; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; }
+        header { text-align: center; margin-bottom: 16px; position: relative; }
+        .settings-btn {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .greeting {
+            font-size: 1.25rem;
+            color: white;
+            margin: 12px 0 16px;
+            font-weight: 600;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .month-selector { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 1.15rem; font-weight: 600; color: white; }
+        .month-selector button { background: rgba(255,255,255,0.9); color: #333; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; }
         .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        .card { background: white; border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.1s; }
+        .card { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.1s; }
         .card:active { transform: scale(0.96); }
         .card .label { display: block; font-size: 0.75rem; color: #7f8c8d; margin-bottom: 4px; }
         .card .amount { font-size: 1.1rem; font-weight: 700; }
         .card.income .amount { color: #27ae60; }
         .card.expense .amount { color: #e74c3c; }
         .card.balance .amount { color: #2980b9; }
-        .chart-container { background: white; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 250px; }
-        .transactions h2 { margin-bottom: 12px; font-size: 1.2rem; }
+        .chart-container { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); height: 250px; }
+        .transactions h2 { margin-bottom: 12px; font-size: 1.2rem; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
         #transactionList { list-style: none; }
-        #transactionList li { background: white; margin-bottom: 8px; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        #transactionList li { background: rgba(255,255,255,0.95); margin-bottom: 8px; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         #transactionList li .info { flex: 1; }
         #transactionList li .amount.income { color: #27ae60; font-weight: 600; }
         #transactionList li .amount.expense { color: #e74c3c; font-weight: 600; }
@@ -43,8 +75,7 @@
 <body>
     <div class="app">
         <header>
-            <button class="settings-btn" id="settingsBtn">⚙️</button>
-            <h1 id="appTitle">Mis Cuentas</h1>
+            <button class="settings-btn" id="settingsBtn">⚙</button>
             <div class="greeting" id="greeting"></div>
             <div class="month-selector">
                 <button id="prevMonth">←</button>
@@ -77,7 +108,6 @@
             <ul id="transactionList"></ul>
         </div>
 
-        <!-- Modal transacciones -->
         <div id="modal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
@@ -106,7 +136,6 @@
             </div>
         </div>
 
-        <!-- Modal ajustes -->
         <div id="settingsModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeSettings">&times;</span>
@@ -119,6 +148,9 @@
                     <select id="language">
                         <option value="es">Español</option>
                         <option value="en">English</option>
+                        <option value="pt">Português</option>
+                        <option value="fr">Français</option>
+                        <option value="it">Italiano</option>
                     </select>
                     
                     <button type="submit" id="saveSettingsBtn">Guardar</button>
@@ -135,59 +167,68 @@
 
         const translations = {
             es: {
-                appTitle: "Mis Cuentas",
-                greeting: "Hola {name}, así está tu balance de este mes",
-                greetingNoName: "Hola, así está tu balance de este mes",
-                income: "Ingresos",
-                expense: "Gastos",
-                balance: "Balance",
-                transactions: "Transacciones",
-                noTransactions: "No hay transacciones este mes",
-                addIncome: "Agregar Ingreso",
-                addExpense: "Agregar Gasto",
-                amount: "Monto",
-                category: "Categoría",
-                description: "Descripción",
-                date: "Fecha",
-                save: "Guardar",
-                settings: "Ajustes",
-                yourName: "Tu nombre",
-                language: "Idioma",
+                greeting: "Hola {name}, tu balance actual",
+                greetingNoName: "Hola, tu balance actual",
+                income: "Ingresos", expense: "Gastos", balance: "Balance",
+                transactions: "Transacciones", noTransactions: "No hay transacciones este mes",
+                addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto",
+                amount: "Monto", category: "Categoría", description: "Descripción", date: "Fecha", save: "Guardar",
+                settings: "Ajustes", yourName: "Tu nombre", language: "Idioma",
                 balanceAlert: "El balance se calcula automáticamente (Ingresos - Gastos)",
                 months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
             },
             en: {
-                appTitle: "My Accounts",
-                greeting: "Hello {name}, here's your balance this month",
-                greetingNoName: "Hello, here's your balance this month",
-                income: "Income",
-                expense: "Expenses",
-                balance: "Balance",
-                transactions: "Transactions",
-                noTransactions: "No transactions this month",
-                addIncome: "Add Income",
-                addExpense: "Add Expense",
-                amount: "Amount",
-                category: "Category",
-                description: "Description",
-                date: "Date",
-                save: "Save",
-                settings: "Settings",
-                yourName: "Your name",
-                language: "Language",
+                greeting: "Hello {name}, your current balance",
+                greetingNoName: "Hello, your current balance",
+                income: "Income", expense: "Expenses", balance: "Balance",
+                transactions: "Transactions", noTransactions: "No transactions this month",
+                addIncome: "Add Income", addExpense: "Add Expense",
+                amount: "Amount", category: "Category", description: "Description", date: "Date", save: "Save",
+                settings: "Settings", yourName: "Your name", language: "Language",
                 balanceAlert: "Balance is calculated automatically (Income - Expenses)",
                 months: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+            },
+            pt: {
+                greeting: "Olá {name}, seu saldo atual",
+                greetingNoName: "Olá, seu saldo atual",
+                income: "Receitas", expense: "Despesas", balance: "Saldo",
+                transactions: "Transações", noTransactions: "Nenhuma transação este mês",
+                addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
+                amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Salvar",
+                settings: "Configurações", yourName: "Seu nome", language: "Idioma",
+                balanceAlert: "O saldo é calculado automaticamente (Receitas - Despesas)",
+                months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]
+            },
+            fr: {
+                greeting: "Bonjour {name}, votre solde actuel",
+                greetingNoName: "Bonjour, votre solde actuel",
+                income: "Revenus", expense: "Dépenses", balance: "Solde",
+                transactions: "Transactions", noTransactions: "Aucune transaction ce mois-ci",
+                addIncome: "Ajouter un revenu", addExpense: "Ajouter une dépense",
+                amount: "Montant", category: "Catégorie", description: "Description", date: "Date", save: "Enregistrer",
+                settings: "Paramètres", yourName: "Votre nom", language: "Langue",
+                balanceAlert: "Le solde est calculé automatiquement (Revenus - Dépenses)",
+                months: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"]
+            },
+            it: {
+                greeting: "Ciao {name}, il tuo saldo attuale",
+                greetingNoName: "Ciao, il tuo saldo attuale",
+                income: "Entrate", expense: "Spese", balance: "Saldo",
+                transactions: "Transazioni", noTransactions: "Nessuna transazione questo mese",
+                addIncome: "Aggiungi Entrata", addExpense: "Aggiungi Spesa",
+                amount: "Importo", category: "Categoria", description: "Descrizione", date: "Data", save: "Salva",
+                settings: "Impostazioni", yourName: "Il tuo nome", language: "Lingua",
+                balanceAlert: "Il saldo viene calcolato automaticamente (Entrate - Spese)",
+                months: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"]
             }
         };
 
-        function t(key) {
-            return translations[currentLang][key] || key;
-        }
+        function t(key) { return translations[currentLang][key] || key; }
 
         function formatCurrency(amount) {
-            const locale = currentLang === 'es' ? 'es-MX' : 'en-US';
-            const currency = currentLang === 'es' ? 'MXN' : 'USD';
-            return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
+            const locales = { es: 'es-MX', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', it: 'it-IT' };
+            const currencies = { es: 'MXN', en: 'USD', pt: 'BRL', fr: 'EUR', it: 'EUR' };
+            return new Intl.NumberFormat(locales[currentLang] || 'es-MX', { style: 'currency', currency: currencies[currentLang] || 'MXN' }).format(amount);
         }
 
         function getMonthKey(date) {
@@ -195,7 +236,6 @@
         }
 
         function updateTexts() {
-            document.getElementById('appTitle').textContent = t('appTitle');
             document.getElementById('labelIncome').textContent = t('income');
             document.getElementById('labelExpense').textContent = t('expense');
             document.getElementById('labelBalance').textContent = t('balance');
@@ -212,17 +252,12 @@
             document.getElementById('language').value = currentLang;
 
             const greetingEl = document.getElementById('greeting');
-            if (userName) {
-                greetingEl.textContent = t('greeting').replace('{name}', userName);
-            } else {
-                greetingEl.textContent = t('greetingNoName');
-            }
+            greetingEl.textContent = userName ? t('greeting').replace('{name}', userName) : t('greetingNoName');
         }
 
         function updateMonthDisplay() {
             const months = translations[currentLang].months;
-            document.getElementById('currentMonth').textContent = 
-                `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            document.getElementById('currentMonth').textContent = `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
@@ -233,12 +268,8 @@
         function updateSummary() {
             const monthly = filterTransactions();
             let income = 0, expense = 0;
-            monthly.forEach(tr => {
-                if (tr.type === 'income') income += tr.amount;
-                else expense += tr.amount;
-            });
+            monthly.forEach(tr => { if (tr.type === 'income') income += tr.amount; else expense += tr.amount; });
             const balance = income - expense;
-
             document.getElementById('totalIncome').textContent = formatCurrency(income);
             document.getElementById('totalExpense').textContent = formatCurrency(expense);
             document.getElementById('balance').textContent = formatCurrency(balance);
@@ -249,62 +280,40 @@
             const list = document.getElementById('transactionList');
             list.innerHTML = '';
             const monthly = filterTransactions().sort((a, b) => new Date(b.date) - new Date(a.date));
-
             if (monthly.length === 0) {
                 list.innerHTML = `<li style="justify-content:center; color:#999;">${t('noTransactions')}</li>`;
                 return;
             }
-
             monthly.forEach(tr => {
                 const li = document.createElement('li');
                 li.innerHTML = `
-                    <div class="info">
-                        <strong>${tr.category}</strong><br>
-                        <small>${tr.description || ''} · ${tr.date}</small>
-                    </div>
-                    <div class="amount ${tr.type}">
-                        ${tr.type === 'income' ? '+' : '-'}${formatCurrency(tr.amount)}
-                    </div>
+                    <div class="info"><strong>${tr.category}</strong><br><small>${tr.description || ''} · ${tr.date}</small></div>
+                    <div class="amount ${tr.type}">${tr.type === 'income' ? '+' : '-'}${formatCurrency(tr.amount)}</div>
                 `;
                 list.appendChild(li);
             });
         }
 
         let chartInstance = null;
-
         function updateChart() {
             const monthly = filterTransactions().filter(tr => tr.type === 'expense');
             const categories = {};
-            monthly.forEach(tr => {
-                categories[tr.category] = (categories[tr.category] || 0) + tr.amount;
-            });
-
+            monthly.forEach(tr => { categories[tr.category] = (categories[tr.category] || 0) + tr.amount; });
             const labels = Object.keys(categories);
             const data = Object.values(categories);
             const ctx = document.getElementById('expenseChart').getContext('2d');
             if (chartInstance) chartInstance.destroy();
-
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: labels.length ? labels : [currentLang === 'es' ? 'Sin gastos' : 'No expenses'],
-                    datasets: [{
-                        data: data.length ? data : [1],
-                        backgroundColor: ['#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#1abc9c', '#34495e', '#e67e22'],
-                        borderWidth: 0
-                    }]
+                    labels: labels.length ? labels : ['Sin gastos'],
+                    datasets: [{ data: data.length ? data : [1], backgroundColor: ['#e74c3c','#3498db','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22'], borderWidth: 0 }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
             });
         }
 
-        function saveTransactions() {
-            localStorage.setItem('transactions', JSON.stringify(transactions));
-        }
+        function saveTransactions() { localStorage.setItem('transactions', JSON.stringify(transactions)); }
 
         function refresh() {
             updateTexts();
@@ -314,18 +323,11 @@
             updateChart();
         }
 
-        document.getElementById('prevMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
-            refresh();
-        });
-        document.getElementById('nextMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
-            refresh();
-        });
+        document.getElementById('prevMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); refresh(); });
+        document.getElementById('nextMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); refresh(); });
 
         const modal = document.getElementById('modal');
         const closeBtn = document.querySelector('.close');
-
         function openModal(type) {
             document.getElementById('type').value = type;
             document.getElementById('modalTitle').textContent = type === 'income' ? t('addIncome') : t('addExpense');
@@ -336,44 +338,34 @@
             modal.classList.add('active');
             setTimeout(() => document.getElementById('amount').focus(), 100);
         }
-
         document.getElementById('cardIncome').addEventListener('click', () => openModal('income'));
         document.getElementById('cardExpense').addEventListener('click', () => openModal('expense'));
-        document.getElementById('cardBalance').addEventListener('click', () => {
-            alert(t('balanceAlert'));
-        });
-
+        document.getElementById('cardBalance').addEventListener('click', () => alert(t('balanceAlert')));
         closeBtn.addEventListener('click', () => modal.classList.remove('active'));
         window.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
 
         document.getElementById('transactionForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const transaction = {
+            transactions.push({
                 id: Date.now(),
                 type: document.getElementById('type').value,
                 amount: parseFloat(document.getElementById('amount').value),
                 category: document.getElementById('category').value,
                 description: document.getElementById('description').value,
                 date: document.getElementById('date').value
-            };
-            transactions.push(transaction);
+            });
             saveTransactions();
             modal.classList.remove('active');
             refresh();
         });
 
-        // Settings
         const settingsModal = document.getElementById('settingsModal');
-        const settingsBtn = document.getElementById('settingsBtn');
-        const closeSettings = document.getElementById('closeSettings');
-
-        settingsBtn.addEventListener('click', () => {
+        document.getElementById('settingsBtn').addEventListener('click', () => {
             document.getElementById('userName').value = userName;
             document.getElementById('language').value = currentLang;
             settingsModal.classList.add('active');
         });
-
-        closeSettings.addEventListener('click', () => settingsModal.classList.remove('active'));
+        document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('active'));
         window.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('active'); });
 
         document.getElementById('settingsForm').addEventListener('submit', (e) => {
