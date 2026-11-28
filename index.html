@@ -9,8 +9,10 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background: #f5f7fa; color: #333; -webkit-font-smoothing: antialiased; }
         .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 40px; min-height: 100vh; }
-        header { text-align: center; margin-bottom: 20px; }
-        header h1 { font-size: 1.8rem; margin-bottom: 10px; color: #2c3e50; }
+        header { text-align: center; margin-bottom: 10px; position: relative; }
+        header h1 { font-size: 1.8rem; margin-bottom: 6px; color: #2c3e50; }
+        .greeting { font-size: 1.05rem; color: #555; margin-bottom: 14px; font-weight: 500; }
+        .settings-btn { position: absolute; top: 0; right: 0; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #7f8c8d; }
         .month-selector { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 1.2rem; font-weight: 600; }
         .month-selector button { background: #3498db; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; }
         .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
@@ -41,7 +43,9 @@
 <body>
     <div class="app">
         <header>
-            <h1>Mis Cuentas</h1>
+            <button class="settings-btn" id="settingsBtn">⚙️</button>
+            <h1 id="appTitle">Mis Cuentas</h1>
+            <div class="greeting" id="greeting"></div>
             <div class="month-selector">
                 <button id="prevMonth">←</button>
                 <span id="currentMonth"></span>
@@ -51,15 +55,15 @@
 
         <div class="summary">
             <div class="card income" id="cardIncome">
-                <span class="label">Ingresos</span>
+                <span class="label" id="labelIncome">Ingresos</span>
                 <span class="amount" id="totalIncome">$0</span>
             </div>
             <div class="card expense" id="cardExpense">
-                <span class="label">Gastos</span>
+                <span class="label" id="labelExpense">Gastos</span>
                 <span class="amount" id="totalExpense">$0</span>
             </div>
             <div class="card balance" id="cardBalance">
-                <span class="label">Balance</span>
+                <span class="label" id="labelBalance">Balance</span>
                 <span class="amount" id="balance">$0</span>
             </div>
         </div>
@@ -69,20 +73,21 @@
         </div>
 
         <div class="transactions">
-            <h2>Transacciones</h2>
+            <h2 id="transactionsTitle">Transacciones</h2>
             <ul id="transactionList"></ul>
         </div>
 
+        <!-- Modal transacciones -->
         <div id="modal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h2 id="modalTitle">Nueva Transacción</h2>
                 <form id="transactionForm">
                     <input type="hidden" id="type">
-                    <label>Monto</label>
+                    <label id="labelAmount">Monto</label>
                     <input type="number" id="amount" step="0.01" required placeholder="0.00">
-                    <label>Categoría</label>
-                    <input type="text" id="category" list="categories" required placeholder="Ej: Comida, Salario">
+                    <label id="labelCategory">Categoría</label>
+                    <input type="text" id="category" list="categories" required>
                     <datalist id="categories">
                         <option value="Salario">
                         <option value="Comida">
@@ -92,11 +97,31 @@
                         <option value="Salud">
                         <option value="Otros">
                     </datalist>
-                    <label>Descripción</label>
-                    <input type="text" id="description" placeholder="Opcional">
-                    <label>Fecha</label>
+                    <label id="labelDescription">Descripción</label>
+                    <input type="text" id="description">
+                    <label id="labelDate">Fecha</label>
                     <input type="date" id="date" required>
-                    <button type="submit">Guardar</button>
+                    <button type="submit" id="saveBtn">Guardar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal ajustes -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeSettings">&times;</span>
+                <h2 id="settingsTitle">Ajustes</h2>
+                <form id="settingsForm">
+                    <label id="labelName">Tu nombre</label>
+                    <input type="text" id="userName" placeholder="Ej: Axel">
+                    
+                    <label id="labelLanguage">Idioma</label>
+                    <select id="language">
+                        <option value="es">Español</option>
+                        <option value="en">English</option>
+                    </select>
+                    
+                    <button type="submit" id="saveSettingsBtn">Guardar</button>
                 </form>
             </div>
         </div>
@@ -104,22 +129,100 @@
 
     <script>
         let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let userName = localStorage.getItem('userName') || '';
+        let currentLang = localStorage.getItem('language') || 'es';
         let currentDate = new Date();
 
-        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-            "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        const translations = {
+            es: {
+                appTitle: "Mis Cuentas",
+                greeting: "Hola {name}, así está tu balance de este mes",
+                greetingNoName: "Hola, así está tu balance de este mes",
+                income: "Ingresos",
+                expense: "Gastos",
+                balance: "Balance",
+                transactions: "Transacciones",
+                noTransactions: "No hay transacciones este mes",
+                addIncome: "Agregar Ingreso",
+                addExpense: "Agregar Gasto",
+                amount: "Monto",
+                category: "Categoría",
+                description: "Descripción",
+                date: "Fecha",
+                save: "Guardar",
+                settings: "Ajustes",
+                yourName: "Tu nombre",
+                language: "Idioma",
+                balanceAlert: "El balance se calcula automáticamente (Ingresos - Gastos)",
+                months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
+            },
+            en: {
+                appTitle: "My Accounts",
+                greeting: "Hello {name}, here's your balance this month",
+                greetingNoName: "Hello, here's your balance this month",
+                income: "Income",
+                expense: "Expenses",
+                balance: "Balance",
+                transactions: "Transactions",
+                noTransactions: "No transactions this month",
+                addIncome: "Add Income",
+                addExpense: "Add Expense",
+                amount: "Amount",
+                category: "Category",
+                description: "Description",
+                date: "Date",
+                save: "Save",
+                settings: "Settings",
+                yourName: "Your name",
+                language: "Language",
+                balanceAlert: "Balance is calculated automatically (Income - Expenses)",
+                months: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+            }
+        };
+
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
 
         function formatCurrency(amount) {
-            return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(amount);
+            const locale = currentLang === 'es' ? 'es-MX' : 'en-US';
+            const currency = currentLang === 'es' ? 'MXN' : 'USD';
+            return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
         }
 
         function getMonthKey(date) {
             return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
         }
 
+        function updateTexts() {
+            document.getElementById('appTitle').textContent = t('appTitle');
+            document.getElementById('labelIncome').textContent = t('income');
+            document.getElementById('labelExpense').textContent = t('expense');
+            document.getElementById('labelBalance').textContent = t('balance');
+            document.getElementById('transactionsTitle').textContent = t('transactions');
+            document.getElementById('labelAmount').textContent = t('amount');
+            document.getElementById('labelCategory').textContent = t('category');
+            document.getElementById('labelDescription').textContent = t('description');
+            document.getElementById('labelDate').textContent = t('date');
+            document.getElementById('saveBtn').textContent = t('save');
+            document.getElementById('settingsTitle').textContent = t('settings');
+            document.getElementById('labelName').textContent = t('yourName');
+            document.getElementById('labelLanguage').textContent = t('language');
+            document.getElementById('saveSettingsBtn').textContent = t('save');
+            document.getElementById('language').value = currentLang;
+
+            const greetingEl = document.getElementById('greeting');
+            if (userName) {
+                greetingEl.textContent = t('greeting').replace('{name}', userName);
+            } else {
+                greetingEl.textContent = t('greetingNoName');
+            }
+        }
+
         function updateMonthDisplay() {
+            const months = translations[currentLang].months;
             document.getElementById('currentMonth').textContent = 
-                `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+                `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
@@ -130,9 +233,9 @@
         function updateSummary() {
             const monthly = filterTransactions();
             let income = 0, expense = 0;
-            monthly.forEach(t => {
-                if (t.type === 'income') income += t.amount;
-                else expense += t.amount;
+            monthly.forEach(tr => {
+                if (tr.type === 'income') income += tr.amount;
+                else expense += tr.amount;
             });
             const balance = income - expense;
 
@@ -148,19 +251,19 @@
             const monthly = filterTransactions().sort((a, b) => new Date(b.date) - new Date(a.date));
 
             if (monthly.length === 0) {
-                list.innerHTML = '<li style="justify-content:center; color:#999;">No hay transacciones este mes</li>';
+                list.innerHTML = `<li style="justify-content:center; color:#999;">${t('noTransactions')}</li>`;
                 return;
             }
 
-            monthly.forEach(t => {
+            monthly.forEach(tr => {
                 const li = document.createElement('li');
                 li.innerHTML = `
                     <div class="info">
-                        <strong>${t.category}</strong><br>
-                        <small>${t.description || ''} · ${t.date}</small>
+                        <strong>${tr.category}</strong><br>
+                        <small>${tr.description || ''} · ${tr.date}</small>
                     </div>
-                    <div class="amount ${t.type}">
-                        ${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}
+                    <div class="amount ${tr.type}">
+                        ${tr.type === 'income' ? '+' : '-'}${formatCurrency(tr.amount)}
                     </div>
                 `;
                 list.appendChild(li);
@@ -170,22 +273,21 @@
         let chartInstance = null;
 
         function updateChart() {
-            const monthly = filterTransactions().filter(t => t.type === 'expense');
+            const monthly = filterTransactions().filter(tr => tr.type === 'expense');
             const categories = {};
-            monthly.forEach(t => {
-                categories[t.category] = (categories[t.category] || 0) + t.amount;
+            monthly.forEach(tr => {
+                categories[tr.category] = (categories[tr.category] || 0) + tr.amount;
             });
 
             const labels = Object.keys(categories);
             const data = Object.values(categories);
-
             const ctx = document.getElementById('expenseChart').getContext('2d');
             if (chartInstance) chartInstance.destroy();
 
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: labels.length ? labels : ['Sin gastos'],
+                    labels: labels.length ? labels : [currentLang === 'es' ? 'Sin gastos' : 'No expenses'],
                     datasets: [{
                         data: data.length ? data : [1],
                         backgroundColor: ['#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#1abc9c', '#34495e', '#e67e22'],
@@ -205,6 +307,7 @@
         }
 
         function refresh() {
+            updateTexts();
             updateMonthDisplay();
             updateSummary();
             renderTransactions();
@@ -215,7 +318,6 @@
             currentDate.setMonth(currentDate.getMonth() - 1);
             refresh();
         });
-
         document.getElementById('nextMonth').addEventListener('click', () => {
             currentDate.setMonth(currentDate.getMonth() + 1);
             refresh();
@@ -226,7 +328,7 @@
 
         function openModal(type) {
             document.getElementById('type').value = type;
-            document.getElementById('modalTitle').textContent = type === 'income' ? 'Agregar Ingreso' : 'Agregar Gasto';
+            document.getElementById('modalTitle').textContent = type === 'income' ? t('addIncome') : t('addExpense');
             document.getElementById('date').valueAsDate = new Date();
             document.getElementById('amount').value = '';
             document.getElementById('category').value = '';
@@ -238,7 +340,7 @@
         document.getElementById('cardIncome').addEventListener('click', () => openModal('income'));
         document.getElementById('cardExpense').addEventListener('click', () => openModal('expense'));
         document.getElementById('cardBalance').addEventListener('click', () => {
-            alert('El balance se calcula automáticamente (Ingresos - Gastos)');
+            alert(t('balanceAlert'));
         });
 
         closeBtn.addEventListener('click', () => modal.classList.remove('active'));
@@ -257,6 +359,30 @@
             transactions.push(transaction);
             saveTransactions();
             modal.classList.remove('active');
+            refresh();
+        });
+
+        // Settings
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const closeSettings = document.getElementById('closeSettings');
+
+        settingsBtn.addEventListener('click', () => {
+            document.getElementById('userName').value = userName;
+            document.getElementById('language').value = currentLang;
+            settingsModal.classList.add('active');
+        });
+
+        closeSettings.addEventListener('click', () => settingsModal.classList.remove('active'));
+        window.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('active'); });
+
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userName = document.getElementById('userName').value.trim();
+            currentLang = document.getElementById('language').value;
+            localStorage.setItem('userName', userName);
+            localStorage.setItem('language', currentLang);
+            settingsModal.classList.remove('active');
             refresh();
         });
 
