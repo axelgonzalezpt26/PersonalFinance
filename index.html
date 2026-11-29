@@ -499,7 +499,10 @@
 
         function updateMonthDisplay() {
             const months = t('months');
-            document.getElementById('currentMonth').textContent = `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            const now = new Date();
+            // Current month shows today's day; other months show the 1st
+            const day = getMonthKey(now) === getMonthKey(currentDate) ? now.getDate() : 1;
+            document.getElementById('currentMonth').textContent = `${day} ${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
