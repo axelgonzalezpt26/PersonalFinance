@@ -31,16 +31,17 @@
             border-radius: 50%; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
         }
         .greeting { font-size: 1.28rem; color: #1a1a1a; margin: 14px 0 18px; font-weight: 650; }
-        .month-selector { display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 1.18rem; font-weight: 600; color: #1a1a1a; }
+        .month-selector { display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 1.15rem; font-weight: 600; color: #1a1a1a; }
         .month-selector button { background: rgba(255,255,255,0.95); color: #333; border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-        .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-        .card { background: rgba(255,255,255,0.96); border-radius: 14px; padding: 14px 10px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.1s; }
+        .summary { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+        .card { background: rgba(255,255,255,0.96); border-radius: 14px; padding: 12px 6px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.1s; }
         .card:active { transform: scale(0.97); }
-        .card .label { display: block; font-size: 0.78rem; color: #7f8c8d; margin-bottom: 5px; font-weight: 500; }
-        .card .amount { font-size: 1.15rem; font-weight: 700; }
+        .card .label { display: block; font-size: 0.68rem; color: #7f8c8d; margin-bottom: 4px; font-weight: 500; }
+        .card .amount { font-size: 0.95rem; font-weight: 700; }
         .card.income .amount { color: #27ae60; }
         .card.expense .amount { color: #e74c3c; }
         .card.balance .amount { color: #2980b9; }
+        .card.subs .amount { color: #8e44ad; }
         .chart-container { background: rgba(255,255,255,0.96); border-radius: 14px; padding: 18px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); height: 260px; }
         .section { margin-bottom: 28px; }
         .section h2 { margin-bottom: 14px; font-size: 1.25rem; color: #1a1a1a; font-weight: 650; }
@@ -63,7 +64,7 @@
         form input, form select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
         form button { width: 100%; margin-top: 20px; padding: 14px; background: #27ae60; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
         .crypto-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; }
-        .income-item { background: #f0f9f0; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .income-item, .expense-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
         @media (min-width: 500px) { .modal { align-items: center; } .modal-content { border-radius: 20px; max-width: 400px; } }
     </style>
 </head>
@@ -83,22 +84,10 @@
             <div class="card income" id="cardIncome"><span class="label" id="labelIncome">Income</span><span class="amount" id="totalIncome">$0</span></div>
             <div class="card expense" id="cardExpense"><span class="label" id="labelExpense">Expenses</span><span class="amount" id="totalExpense">$0</span></div>
             <div class="card balance" id="cardBalance"><span class="label" id="labelBalance">Balance</span><span class="amount" id="balance">$0</span></div>
+            <div class="card subs" id="cardSubs"><span class="label" id="labelSubs">Subscriptions</span><span class="amount" id="subsCount">0</span></div>
         </div>
 
         <div class="chart-container"><canvas id="expenseChart"></canvas></div>
-
-        <div class="section subscriptions">
-            <h2 id="subTitle">Monthly Subscriptions</h2>
-            <button class="add-btn" id="addSubBtn">+ Add subscription</button>
-            <div class="sub-group">
-                <h3 id="debitedTitle">Already debited</h3>
-                <ul id="subListDebited"></ul>
-            </div>
-            <div class="sub-group">
-                <h3 id="pendingTitle">To be debited</h3>
-                <ul id="subListPending"></ul>
-            </div>
-        </div>
 
         <div class="section transactions">
             <h2 id="transactionsTitle">Transactions</h2>
@@ -137,7 +126,34 @@
             </div>
         </div>
 
-        <!-- Modal assinatura -->
+        <!-- Modal expense management -->
+        <div id="expenseModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeExpense">&times;</span>
+                <h2 id="expenseModalTitle">Expenses</h2>
+                <button class="add-btn" id="addExpenseFromModal">+ Add Expense</button>
+                <div id="expenseList"></div>
+            </div>
+        </div>
+
+        <!-- Modal subscriptions -->
+        <div id="subsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeSubs">&times;</span>
+                <h2 id="subsModalTitle">Monthly Subscriptions</h2>
+                <button class="add-btn" id="addSubBtn">+ Add subscription</button>
+                <div class="sub-group">
+                    <h3 id="debitedTitle">Already debited</h3>
+                    <ul id="subListDebited"></ul>
+                </div>
+                <div class="sub-group">
+                    <h3 id="pendingTitle">To be debited</h3>
+                    <ul id="subListPending"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal assinatura form -->
         <div id="subModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeSub">&times;</span>
@@ -215,7 +231,7 @@
             en: {
                 greeting: "Hello {name}, your current balance",
                 greetingNoName: "Hello, your current balance",
-                income: "Income", expense: "Expenses", balance: "Balance",
+                income: "Income", expense: "Expenses", balance: "Balance", subs: "Subscriptions",
                 transactions: "Transactions", noTransactions: "No transactions this month",
                 addIncome: "Add Income", addExpense: "Add Expense",
                 amount: "Amount", category: "Category", description: "Description", date: "Date", save: "Save",
@@ -228,12 +244,12 @@
                 debited: "Already debited", pending: "To be debited",
                 categories: ["Salary","Food","Transport","Entertainment","Services","Health","Other"],
                 subCategories: ["Entertainment","Health","Services","Bank","Other"],
-                incomeTitle: "Income", edit: "Edit"
+                incomeTitle: "Income", expenseTitle: "Expenses", edit: "Edit"
             },
             es: {
                 greeting: "Hola {name}, tu balance actual",
                 greetingNoName: "Hola, tu balance actual",
-                income: "Ingresos", expense: "Gastos", balance: "Balance",
+                income: "Ingresos", expense: "Gastos", balance: "Balance", subs: "Suscripciones",
                 transactions: "Transacciones", noTransactions: "No hay transacciones este mes",
                 addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto",
                 amount: "Monto", category: "Categoría", description: "Descripción", date: "Fecha", save: "Guardar",
@@ -246,12 +262,12 @@
                 debited: "Ya debitadas", pending: "Por debitar",
                 categories: ["Salario","Comida","Transporte","Entretenimiento","Servicios","Salud","Otros"],
                 subCategories: ["Entretenimiento","Salud","Servicios","Banco","Otros"],
-                incomeTitle: "Ingresos", edit: "Editar"
+                incomeTitle: "Ingresos", expenseTitle: "Gastos", edit: "Editar"
             },
             "pt-PT": {
                 greeting: "Olá {name}, o teu saldo atual",
                 greetingNoName: "Olá, o teu saldo atual",
-                income: "Receitas", expense: "Despesas", balance: "Saldo",
+                income: "Receitas", expense: "Despesas", balance: "Saldo", subs: "Assinaturas",
                 transactions: "Transações", noTransactions: "Sem transações este mês",
                 addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
                 amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Guardar",
@@ -264,12 +280,12 @@
                 debited: "Já debitadas", pending: "Por debitar",
                 categories: ["Salário","Comida","Transporte","Entretenimento","Serviços","Saúde","Outros"],
                 subCategories: ["Entretenimento","Saúde","Serviços","Banco","Outros"],
-                incomeTitle: "Receitas", edit: "Editar"
+                incomeTitle: "Receitas", expenseTitle: "Despesas", edit: "Editar"
             },
             "pt-BR": {
                 greeting: "Olá {name}, seu saldo atual",
                 greetingNoName: "Olá, seu saldo atual",
-                income: "Receitas", expense: "Despesas", balance: "Saldo",
+                income: "Receitas", expense: "Despesas", balance: "Saldo", subs: "Assinaturas",
                 transactions: "Transações", noTransactions: "Nenhuma transação este mês",
                 addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
                 amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Salvar",
@@ -282,12 +298,12 @@
                 debited: "Já debitadas", pending: "A debitar",
                 categories: ["Salário","Comida","Transporte","Entretenimento","Serviços","Saúde","Outros"],
                 subCategories: ["Entretenimento","Saúde","Serviços","Banco","Outros"],
-                incomeTitle: "Receitas", edit: "Editar"
+                incomeTitle: "Receitas", expenseTitle: "Despesas", edit: "Editar"
             },
             fr: {
                 greeting: "Bonjour {name}, votre solde actuel",
                 greetingNoName: "Bonjour, votre solde actuel",
-                income: "Revenus", expense: "Dépenses", balance: "Solde",
+                income: "Revenus", expense: "Dépenses", balance: "Solde", subs: "Abonnements",
                 transactions: "Transactions", noTransactions: "Aucune transaction ce mois-ci",
                 addIncome: "Ajouter un revenu", addExpense: "Ajouter une dépense",
                 amount: "Montant", category: "Catégorie", description: "Description", date: "Date", save: "Enregistrer",
@@ -300,12 +316,12 @@
                 debited: "Déjà débités", pending: "À débiter",
                 categories: ["Salaire","Nourriture","Transport","Divertissement","Services","Santé","Autre"],
                 subCategories: ["Divertissement","Santé","Services","Banque","Autre"],
-                incomeTitle: "Revenus", edit: "Modifier"
+                incomeTitle: "Revenus", expenseTitle: "Dépenses", edit: "Modifier"
             },
             it: {
                 greeting: "Ciao {name}, il tuo saldo attuale",
                 greetingNoName: "Ciao, il tuo saldo attuale",
-                income: "Entrate", expense: "Spese", balance: "Saldo",
+                income: "Entrate", expense: "Spese", balance: "Saldo", subs: "Abbonamenti",
                 transactions: "Transazioni", noTransactions: "Nessuna transazione questo mese",
                 addIncome: "Aggiungi Entrata", addExpense: "Aggiungi Spesa",
                 amount: "Importo", category: "Categoria", description: "Descrizione", date: "Data", save: "Salva",
@@ -318,7 +334,7 @@
                 debited: "Già addebitati", pending: "Da addebitare",
                 categories: ["Stipendio","Cibo","Trasporto","Intrattenimento","Servizi","Salute","Altro"],
                 subCategories: ["Intrattenimento","Salute","Servizi","Banca","Altro"],
-                incomeTitle: "Entrate", edit: "Modifica"
+                incomeTitle: "Entrate", expenseTitle: "Spese", edit: "Modifica"
             }
         };
 
@@ -345,11 +361,12 @@
             document.getElementById('labelIncome').textContent = t('income');
             document.getElementById('labelExpense').textContent = t('expense');
             document.getElementById('labelBalance').textContent = t('balance');
+            document.getElementById('labelSubs').textContent = t('subs');
             document.getElementById('transactionsTitle').textContent = t('transactions');
-            document.getElementById('subTitle').textContent = t('subTitle');
             document.getElementById('addSubBtn').textContent = t('addSub');
             document.getElementById('debitedTitle').textContent = t('debited');
             document.getElementById('pendingTitle').textContent = t('pending');
+            document.getElementById('subsModalTitle').textContent = t('subTitle');
             document.getElementById('labelAmount').textContent = t('amount');
             document.getElementById('labelCategory').textContent = t('category');
             document.getElementById('labelDescription').textContent = t('description');
@@ -373,7 +390,9 @@
             document.getElementById('saveCryptoBtn').textContent = t('add');
             document.getElementById('cryptoTotalLabel').childNodes[0].textContent = t('total') + ': ';
             document.getElementById('incomeModalTitle').textContent = t('incomeTitle');
+            document.getElementById('expenseModalTitle').textContent = t('expenseTitle');
             document.getElementById('addIncomeFromModal').textContent = t('addIncome');
+            document.getElementById('addExpenseFromModal').textContent = t('addExpense');
             document.getElementById('language').value = currentLang;
             updateCategoryOptions();
 
@@ -382,7 +401,9 @@
         }
 
         function updateMonthDisplay() {
-            document.getElementById('currentMonth').textContent = `${t('months')[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            const months = t('months');
+            const day = currentDate.getDate();
+            document.getElementById('currentMonth').textContent = `${months[currentDate.getMonth()]} ${day}, ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
@@ -423,6 +444,7 @@
             document.getElementById('totalExpense').textContent = formatCurrency(expense);
             document.getElementById('balance').textContent = formatCurrency(balance);
             document.getElementById('balance').style.color = balance >= 0 ? '#27ae60' : '#e74c3c';
+            document.getElementById('subsCount').textContent = subscriptions.length;
         }
 
         function renderTransactions() {
@@ -439,6 +461,7 @@
                     </div>
                     <div>
                         <span class="amount ${tr.type}">${tr.type==='income'?'+':'-'}${formatCurrency(tr.amount)}</span>
+                        <button class="btn-small btn-edit" onclick="editTransaction(${tr.id})">${t('edit')}</button>
                         <button class="btn-small" onclick="deleteTransaction(${tr.id})">X</button>
                     </div>
                 `;
@@ -486,6 +509,7 @@
             subscriptions = subscriptions.filter(s => s.id != id);
             localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
             renderSubscriptions();
+            updateSummary();
         };
 
         window.editSub = function(id) {
@@ -497,6 +521,7 @@
             document.getElementById('subAmount').value = sub.amount || '';
             document.getElementById('subDay').value = sub.day || '';
             document.getElementById('subModalTitle').textContent = t('edit') + ' ' + t('subTitle');
+            document.getElementById('subsModal').classList.remove('active');
             document.getElementById('subModal').classList.add('active');
         };
 
@@ -519,6 +544,25 @@
             });
         }
 
+        function renderExpenseList() {
+            const list = document.getElementById('expenseList');
+            list.innerHTML = '';
+            const expenses = filterTransactions().filter(t => t.type === 'expense');
+            if (!expenses.length) { list.innerHTML = '<p style="color:#999;">No expenses this month</p>'; return; }
+            expenses.forEach(tr => {
+                const div = document.createElement('div');
+                div.className = 'expense-item';
+                div.innerHTML = `
+                    <div><strong>${tr.category}</strong> · ${formatCurrency(tr.amount)}<br><small>${tr.description||''} · ${tr.date}</small></div>
+                    <div>
+                        <button class="btn-small btn-edit" onclick="editTransaction(${tr.id})">${t('edit')}</button>
+                        <button class="btn-small" onclick="deleteTransaction(${tr.id}); renderExpenseList();">X</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
         window.editTransaction = function(id) {
             const tr = transactions.find(t => t.id == id);
             if (!tr) return;
@@ -530,6 +574,7 @@
             document.getElementById('date').value = tr.date;
             document.getElementById('modalTitle').textContent = t('edit') + ' ' + (tr.type === 'income' ? t('income') : t('expense'));
             document.getElementById('incomeModal').classList.remove('active');
+            document.getElementById('expenseModal').classList.remove('active');
             document.getElementById('modal').classList.add('active');
         };
 
@@ -573,7 +618,6 @@
             updateMonthDisplay();
             updateSummary();
             renderTransactions();
-            renderSubscriptions();
             updateChart();
         }
 
@@ -582,6 +626,8 @@
 
         const modal = document.getElementById('modal');
         const incomeModal = document.getElementById('incomeModal');
+        const expenseModal = document.getElementById('expenseModal');
+        const subsModal = document.getElementById('subsModal');
 
         function openAddModal(type) {
             document.getElementById('editId').value = '';
@@ -592,6 +638,7 @@
             document.getElementById('category').value = '';
             document.getElementById('description').value = '';
             incomeModal.classList.remove('active');
+            expenseModal.classList.remove('active');
             modal.classList.add('active');
         }
 
@@ -599,11 +646,21 @@
             renderIncomeList();
             incomeModal.classList.add('active');
         });
+        document.getElementById('cardExpense').addEventListener('click', () => {
+            renderExpenseList();
+            expenseModal.classList.add('active');
+        });
+        document.getElementById('cardSubs').addEventListener('click', () => {
+            renderSubscriptions();
+            subsModal.classList.add('active');
+        });
         document.getElementById('addIncomeFromModal').addEventListener('click', () => openAddModal('income'));
-        document.getElementById('cardExpense').addEventListener('click', () => openAddModal('expense'));
+        document.getElementById('addExpenseFromModal').addEventListener('click', () => openAddModal('expense'));
         document.getElementById('cardBalance').addEventListener('click', () => alert(t('balanceAlert')));
         document.querySelector('.close').addEventListener('click', () => modal.classList.remove('active'));
         document.getElementById('closeIncome').addEventListener('click', () => incomeModal.classList.remove('active'));
+        document.getElementById('closeExpense').addEventListener('click', () => expenseModal.classList.remove('active'));
+        document.getElementById('closeSubs').addEventListener('click', () => subsModal.classList.remove('active'));
 
         document.getElementById('transactionForm').addEventListener('submit', e => {
             e.preventDefault();
@@ -631,6 +688,7 @@
             document.getElementById('editSubId').value = '';
             document.getElementById('subForm').reset();
             document.getElementById('subModalTitle').textContent = t('newSub');
+            subsModal.classList.remove('active');
             subModal.classList.add('active');
         });
         document.getElementById('closeSub').addEventListener('click', () => subModal.classList.remove('active'));
@@ -652,6 +710,7 @@
             localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
             subModal.classList.remove('active');
             renderSubscriptions();
+            updateSummary();
         });
 
         const settingsModal = document.getElementById('settingsModal');
@@ -705,7 +764,6 @@
             renderCryptos();
         });
 
-        // Ensure subscriptions have ids
         subscriptions.forEach(s => { if (!s.id) s.id = Date.now().toString() + Math.random(); });
         localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
 
