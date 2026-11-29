@@ -18,36 +18,39 @@
             content: "";
             position: fixed;
             inset: 0;
-            background: rgba(255,255,255,0.4);
-            backdrop-filter: blur(5px) grayscale(0.7);
-            -webkit-backdrop-filter: blur(5px) grayscale(0.7);
+            background: rgba(255,255,255,0.42);
+            backdrop-filter: blur(6px) grayscale(0.75);
+            -webkit-backdrop-filter: blur(6px) grayscale(0.75);
             z-index: -1;
         }
-        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 40px; min-height: 100vh; }
-        header { text-align: center; margin-bottom: 16px; position: relative; }
+        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 50px; min-height: 100vh; }
+        header { text-align: center; margin-bottom: 18px; position: relative; }
         .settings-btn {
             position: absolute; top: 4px; left: 0;
-            background: rgba(255,255,255,0.95); border: none; width: 40px; height: 40px;
-            border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            background: rgba(255,255,255,0.95); border: none; width: 42px; height: 42px;
+            border-radius: 50%; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
         }
-        .greeting { font-size: 1.25rem; color: #222; margin: 12px 0 16px; font-weight: 600; }
-        .month-selector { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 1.15rem; font-weight: 600; color: #222; }
-        .month-selector button { background: rgba(255,255,255,0.95); color: #333; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; }
-        .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        .card { background: rgba(255,255,255,0.93); border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; }
-        .card:active { transform: scale(0.96); }
-        .card .label { display: block; font-size: 0.75rem; color: #7f8c8d; margin-bottom: 4px; }
-        .card .amount { font-size: 1.1rem; font-weight: 700; }
+        .greeting { font-size: 1.28rem; color: #1a1a1a; margin: 14px 0 18px; font-weight: 650; }
+        .month-selector { display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 1.18rem; font-weight: 600; color: #1a1a1a; }
+        .month-selector button { background: rgba(255,255,255,0.95); color: #333; border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+        .card { background: rgba(255,255,255,0.96); border-radius: 14px; padding: 14px 10px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.1s; }
+        .card:active { transform: scale(0.97); }
+        .card .label { display: block; font-size: 0.78rem; color: #7f8c8d; margin-bottom: 5px; font-weight: 500; }
+        .card .amount { font-size: 1.15rem; font-weight: 700; }
         .card.income .amount { color: #27ae60; }
         .card.expense .amount { color: #e74c3c; }
         .card.balance .amount { color: #2980b9; }
-        .chart-container { background: rgba(255,255,255,0.93); border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); height: 250px; }
-        .transactions h2, .subscriptions h2 { margin-bottom: 12px; font-size: 1.2rem; color: #222; }
+        .chart-container { background: rgba(255,255,255,0.96); border-radius: 14px; padding: 18px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); height: 260px; }
+        .section { margin-bottom: 28px; }
+        .section h2 { margin-bottom: 14px; font-size: 1.25rem; color: #1a1a1a; font-weight: 650; }
+        .add-btn { background: #3498db; color: white; border: none; padding: 12px 18px; border-radius: 10px; margin-bottom: 14px; cursor: pointer; font-weight: 600; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(52,152,219,0.3); }
         #transactionList, #subList { list-style: none; }
-        #transactionList li, #subList li { background: rgba(255,255,255,0.93); margin-bottom: 8px; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        #transactionList li, #subList li { background: rgba(255,255,255,0.96); margin-bottom: 10px; padding: 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         #transactionList li .info, #subList li .info { flex: 1; }
         #transactionList li .amount.income { color: #27ae60; font-weight: 600; }
         #transactionList li .amount.expense { color: #e74c3c; font-weight: 600; }
+        .category-tag { font-size: 0.7rem; background: #eef2f7; color: #555; padding: 3px 8px; border-radius: 6px; margin-left: 6px; font-weight: 500; }
         .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: flex-end; justify-content: center; }
         .modal.active { display: flex; }
         .modal-content { background: white; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 24px; max-height: 90vh; overflow-y: auto; }
@@ -56,8 +59,6 @@
         form input, form select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
         form button { width: 100%; margin-top: 20px; padding: 14px; background: #27ae60; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
         .crypto-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; }
-        .add-btn { background: #3498db; color: white; border: none; padding: 10px 16px; border-radius: 8px; margin-bottom: 12px; cursor: pointer; }
-        .category-tag { font-size: 0.7rem; background: #eee; padding: 2px 6px; border-radius: 4px; }
         @media (min-width: 500px) { .modal { align-items: center; } .modal-content { border-radius: 20px; max-width: 400px; } }
     </style>
 </head>
@@ -81,13 +82,13 @@
 
         <div class="chart-container"><canvas id="expenseChart"></canvas></div>
 
-        <div class="subscriptions">
+        <div class="section subscriptions">
             <h2 id="subTitle">Monthly Subscriptions</h2>
             <button class="add-btn" id="addSubBtn">+ Add subscription</button>
             <ul id="subList"></ul>
         </div>
 
-        <div class="transactions">
+        <div class="section transactions">
             <h2 id="transactionsTitle">Transactions</h2>
             <ul id="transactionList"></ul>
         </div>
@@ -361,6 +362,10 @@
         function renderSubscriptions() {
             const list = document.getElementById('subList');
             list.innerHTML = '';
+            if (subscriptions.length === 0) {
+                list.innerHTML = '<li style="justify-content:center; color:#999; background:transparent; box-shadow:none;">No subscriptions yet</li>';
+                return;
+            }
             subscriptions.forEach((s, i) => {
                 const li = document.createElement('li');
                 li.innerHTML = `
