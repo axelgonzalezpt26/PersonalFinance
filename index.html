@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mis Cuentas</title>
+    <title>My Accounts</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -74,21 +74,21 @@
         </header>
 
         <div class="summary">
-            <div class="card income" id="cardIncome"><span class="label" id="labelIncome">Ingresos</span><span class="amount" id="totalIncome">$0</span></div>
-            <div class="card expense" id="cardExpense"><span class="label" id="labelExpense">Gastos</span><span class="amount" id="totalExpense">$0</span></div>
+            <div class="card income" id="cardIncome"><span class="label" id="labelIncome">Income</span><span class="amount" id="totalIncome">$0</span></div>
+            <div class="card expense" id="cardExpense"><span class="label" id="labelExpense">Expenses</span><span class="amount" id="totalExpense">$0</span></div>
             <div class="card balance" id="cardBalance"><span class="label" id="labelBalance">Balance</span><span class="amount" id="balance">$0</span></div>
         </div>
 
         <div class="chart-container"><canvas id="expenseChart"></canvas></div>
 
         <div class="subscriptions">
-            <h2>Assinaturas Mensais</h2>
-            <button class="add-btn" id="addSubBtn">+ Adicionar assinatura</button>
+            <h2 id="subTitle">Monthly Subscriptions</h2>
+            <button class="add-btn" id="addSubBtn">+ Add subscription</button>
             <ul id="subList"></ul>
         </div>
 
         <div class="transactions">
-            <h2 id="transactionsTitle">Transacciones</h2>
+            <h2 id="transactionsTitle">Transactions</h2>
             <ul id="transactionList"></ul>
         </div>
 
@@ -96,22 +96,22 @@
         <div id="modal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
-                <h2 id="modalTitle">Nueva Transacción</h2>
+                <h2 id="modalTitle">New Transaction</h2>
                 <form id="transactionForm">
                     <input type="hidden" id="type">
-                    <label id="labelAmount">Monto</label>
+                    <label id="labelAmount">Amount</label>
                     <input type="number" id="amount" step="0.01" required>
-                    <label id="labelCategory">Categoría</label>
+                    <label id="labelCategory">Category</label>
                     <input type="text" id="category" list="categories" required>
                     <datalist id="categories">
-                        <option value="Salario"><option value="Comida"><option value="Transporte">
-                        <option value="Entretenimiento"><option value="Servicios"><option value="Salud"><option value="Otros">
+                        <option value="Salary"><option value="Food"><option value="Transport">
+                        <option value="Entertainment"><option value="Services"><option value="Health"><option value="Other">
                     </datalist>
-                    <label id="labelDescription">Descripción</label>
+                    <label id="labelDescription">Description</label>
                     <input type="text" id="description">
-                    <label id="labelDate">Fecha</label>
+                    <label id="labelDate">Date</label>
                     <input type="date" id="date" required>
-                    <button type="submit" id="saveBtn">Guardar</button>
+                    <button type="submit" id="saveBtn">Save</button>
                 </form>
             </div>
         </div>
@@ -120,23 +120,23 @@
         <div id="subModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeSub">&times;</span>
-                <h2>Nova Assinatura</h2>
+                <h2 id="subModalTitle">New Subscription</h2>
                 <form id="subForm">
-                    <label>Nome</label>
+                    <label id="labelSubName">Name</label>
                     <input type="text" id="subName" placeholder="Ex: Spotify, Netflix, Gym" required>
-                    <label>Categoria</label>
+                    <label id="labelSubCategory">Category</label>
                     <select id="subCategory">
-                        <option value="Entretenimento">Entretenimento</option>
-                        <option value="Saúde">Saúde</option>
-                        <option value="Serviços">Serviços</option>
-                        <option value="Banco">Banco</option>
-                        <option value="Outros">Outros</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Health">Health</option>
+                        <option value="Services">Services</option>
+                        <option value="Bank">Bank</option>
+                        <option value="Other">Other</option>
                     </select>
-                    <label>Valor (opcional)</label>
+                    <label id="labelSubAmount">Amount (optional)</label>
                     <input type="number" id="subAmount" step="0.01" placeholder="0.00">
-                    <label>Dia do mês (opcional)</label>
+                    <label id="labelSubDay">Day of month (optional)</label>
                     <input type="number" id="subDay" min="1" max="31" placeholder="Ex: 15">
-                    <button type="submit">Salvar</button>
+                    <button type="submit" id="saveSubBtn">Save</button>
                 </form>
             </div>
         </div>
@@ -145,21 +145,22 @@
         <div id="settingsModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeSettings">&times;</span>
-                <h2 id="settingsTitle">Ajustes</h2>
+                <h2 id="settingsTitle">Settings</h2>
                 <form id="settingsForm">
-                    <label id="labelName">Tu nombre</label>
+                    <label id="labelName">Your name</label>
                     <input type="text" id="userName">
-                    <label id="labelLanguage">Idioma</label>
+                    <label id="labelLanguage">Language</label>
                     <select id="language">
-                        <option value="es">Español</option>
                         <option value="en">English</option>
-                        <option value="pt">Português</option>
+                        <option value="es">Español</option>
+                        <option value="pt-PT">Português (Portugal)</option>
+                        <option value="pt-BR">Português (Brasil)</option>
                         <option value="fr">Français</option>
                         <option value="it">Italiano</option>
                     </select>
-                    <label>Tu código secreto</label>
-                    <input type="password" id="secretCode" placeholder="Elige o escribe tu código">
-                    <button type="submit" id="saveSettingsBtn">Guardar</button>
+                    <label id="labelSecret">Your secret code</label>
+                    <input type="password" id="secretCode" placeholder="Choose or enter your code">
+                    <button type="submit" id="saveSettingsBtn">Save</button>
                 </form>
             </div>
         </div>
@@ -168,19 +169,19 @@
         <div id="cryptoModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeCrypto">&times;</span>
-                <h2>Patrimonio Total</h2>
+                <h2 id="cryptoTitle">Total Assets</h2>
                 <div id="cryptoList"></div>
                 <hr style="margin:16px 0;">
                 <form id="cryptoForm">
-                    <label>Cripto</label>
-                    <input type="text" id="cryptoName" placeholder="Ej: Bitcoin" required>
-                    <label>Cantidad</label>
+                    <label id="labelCryptoName">Crypto</label>
+                    <input type="text" id="cryptoName" placeholder="Ex: Bitcoin" required>
+                    <label id="labelCryptoAmount">Amount</label>
                     <input type="number" id="cryptoAmount" step="0.00000001" required>
-                    <label>Precio actual (USD)</label>
+                    <label id="labelCryptoPrice">Current price (USD)</label>
                     <input type="number" id="cryptoPrice" step="0.01" required>
-                    <button type="submit">Agregar</button>
+                    <button type="submit" id="saveCryptoBtn">Add</button>
                 </form>
-                <h3 style="margin-top:20px;">Total: <span id="cryptoTotal">$0</span></h3>
+                <h3 style="margin-top:20px;" id="cryptoTotalLabel">Total: <span id="cryptoTotal">$0</span></h3>
             </div>
         </div>
     </div>
@@ -190,24 +191,105 @@
         let cryptos = JSON.parse(localStorage.getItem('cryptos')) || [];
         let subscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
         let userName = localStorage.getItem('userName') || '';
-        let currentLang = localStorage.getItem('language') || 'es';
+        let currentLang = localStorage.getItem('language') || 'en';
         let secretCode = localStorage.getItem('secretCode') || '';
         let currentDate = new Date();
 
         const translations = {
-            es: { greeting: "Hola {name}, tu balance actual", greetingNoName: "Hola, tu balance actual", income: "Ingresos", expense: "Gastos", balance: "Balance", transactions: "Transacciones", noTransactions: "No hay transacciones este mes", addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto", amount: "Monto", category: "Categoría", description: "Descripción", date: "Fecha", save: "Guardar", settings: "Ajustes", yourName: "Tu nombre", language: "Idioma", balanceAlert: "El balance se calcula automáticamente", months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"] },
-            en: { greeting: "Hello {name}, your current balance", greetingNoName: "Hello, your current balance", income: "Income", expense: "Expenses", balance: "Balance", transactions: "Transactions", noTransactions: "No transactions this month", addIncome: "Add Income", addExpense: "Add Expense", amount: "Amount", category: "Category", description: "Description", date: "Date", save: "Save", settings: "Settings", yourName: "Your name", language: "Language", balanceAlert: "Balance is calculated automatically", months: ["January","February","March","April","May","June","July","August","September","October","November","December"] },
-            pt: { greeting: "Olá {name}, seu saldo atual", greetingNoName: "Olá, seu saldo atual", income: "Receitas", expense: "Despesas", balance: "Saldo", transactions: "Transações", noTransactions: "Nenhuma transação este mês", addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa", amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Salvar", settings: "Configurações", yourName: "Seu nome", language: "Idioma", balanceAlert: "O saldo é calculado automaticamente", months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"] },
-            fr: { greeting: "Bonjour {name}, votre solde actuel", greetingNoName: "Bonjour, votre solde actuel", income: "Revenus", expense: "Dépenses", balance: "Solde", transactions: "Transactions", noTransactions: "Aucune transaction ce mois-ci", addIncome: "Ajouter un revenu", addExpense: "Ajouter une dépense", amount: "Montant", category: "Catégorie", description: "Description", date: "Date", save: "Enregistrer", settings: "Paramètres", yourName: "Votre nom", language: "Langue", balanceAlert: "Le solde est calculé automatiquement", months: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"] },
-            it: { greeting: "Ciao {name}, il tuo saldo attuale", greetingNoName: "Ciao, il tuo saldo attuale", income: "Entrate", expense: "Spese", balance: "Saldo", transactions: "Transazioni", noTransactions: "Nessuna transazione questo mese", addIncome: "Aggiungi Entrata", addExpense: "Aggiungi Spesa", amount: "Importo", category: "Categoria", description: "Descrizione", date: "Data", save: "Salva", settings: "Impostazioni", yourName: "Il tuo nome", language: "Lingua", balanceAlert: "Il saldo viene calcolato automaticamente", months: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"] }
+            en: {
+                greeting: "Hello {name}, your current balance",
+                greetingNoName: "Hello, your current balance",
+                income: "Income", expense: "Expenses", balance: "Balance",
+                transactions: "Transactions", noTransactions: "No transactions this month",
+                addIncome: "Add Income", addExpense: "Add Expense",
+                amount: "Amount", category: "Category", description: "Description", date: "Date", save: "Save",
+                settings: "Settings", yourName: "Your name", language: "Language", secret: "Your secret code",
+                balanceAlert: "Balance is calculated automatically",
+                months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+                subTitle: "Monthly Subscriptions", addSub: "+ Add subscription", newSub: "New Subscription",
+                subName: "Name", subCategory: "Category", subAmount: "Amount (optional)", subDay: "Day of month (optional)",
+                cryptoTitle: "Total Assets", cryptoName: "Crypto", cryptoAmount: "Amount", cryptoPrice: "Current price (USD)", add: "Add", total: "Total"
+            },
+            es: {
+                greeting: "Hola {name}, tu balance actual",
+                greetingNoName: "Hola, tu balance actual",
+                income: "Ingresos", expense: "Gastos", balance: "Balance",
+                transactions: "Transacciones", noTransactions: "No hay transacciones este mes",
+                addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto",
+                amount: "Monto", category: "Categoría", description: "Descripción", date: "Fecha", save: "Guardar",
+                settings: "Ajustes", yourName: "Tu nombre", language: "Idioma", secret: "Tu código secreto",
+                balanceAlert: "El balance se calcula automáticamente",
+                months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+                subTitle: "Suscripciones Mensuales", addSub: "+ Agregar suscripción", newSub: "Nueva Suscripción",
+                subName: "Nombre", subCategory: "Categoría", subAmount: "Monto (opcional)", subDay: "Día del mes (opcional)",
+                cryptoTitle: "Patrimonio Total", cryptoName: "Cripto", cryptoAmount: "Cantidad", cryptoPrice: "Precio actual (USD)", add: "Agregar", total: "Total"
+            },
+            "pt-PT": {
+                greeting: "Olá {name}, o teu saldo atual",
+                greetingNoName: "Olá, o teu saldo atual",
+                income: "Receitas", expense: "Despesas", balance: "Saldo",
+                transactions: "Transações", noTransactions: "Sem transações este mês",
+                addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
+                amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Guardar",
+                settings: "Definições", yourName: "O teu nome", language: "Idioma", secret: "O teu código secreto",
+                balanceAlert: "O saldo é calculado automaticamente",
+                months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
+                subTitle: "Assinaturas Mensais", addSub: "+ Adicionar assinatura", newSub: "Nova Assinatura",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Valor (opcional)", subDay: "Dia do mês (opcional)",
+                cryptoTitle: "Património Total", cryptoName: "Cripto", cryptoAmount: "Quantidade", cryptoPrice: "Preço atual (USD)", add: "Adicionar", total: "Total"
+            },
+            "pt-BR": {
+                greeting: "Olá {name}, seu saldo atual",
+                greetingNoName: "Olá, seu saldo atual",
+                income: "Receitas", expense: "Despesas", balance: "Saldo",
+                transactions: "Transações", noTransactions: "Nenhuma transação este mês",
+                addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
+                amount: "Valor", category: "Categoria", description: "Descrição", date: "Data", save: "Salvar",
+                settings: "Configurações", yourName: "Seu nome", language: "Idioma", secret: "Seu código secreto",
+                balanceAlert: "O saldo é calculado automaticamente",
+                months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
+                subTitle: "Assinaturas Mensais", addSub: "+ Adicionar assinatura", newSub: "Nova Assinatura",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Valor (opcional)", subDay: "Dia do mês (opcional)",
+                cryptoTitle: "Patrimônio Total", cryptoName: "Cripto", cryptoAmount: "Quantidade", cryptoPrice: "Preço atual (USD)", add: "Adicionar", total: "Total"
+            },
+            fr: {
+                greeting: "Bonjour {name}, votre solde actuel",
+                greetingNoName: "Bonjour, votre solde actuel",
+                income: "Revenus", expense: "Dépenses", balance: "Solde",
+                transactions: "Transactions", noTransactions: "Aucune transaction ce mois-ci",
+                addIncome: "Ajouter un revenu", addExpense: "Ajouter une dépense",
+                amount: "Montant", category: "Catégorie", description: "Description", date: "Date", save: "Enregistrer",
+                settings: "Paramètres", yourName: "Votre nom", language: "Langue", secret: "Votre code secret",
+                balanceAlert: "Le solde est calculé automatiquement",
+                months: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
+                subTitle: "Abonnements Mensuels", addSub: "+ Ajouter un abonnement", newSub: "Nouvel Abonnement",
+                subName: "Nom", subCategory: "Catégorie", subAmount: "Montant (optionnel)", subDay: "Jour du mois (optionnel)",
+                cryptoTitle: "Patrimoine Total", cryptoName: "Crypto", cryptoAmount: "Quantité", cryptoPrice: "Prix actuel (USD)", add: "Ajouter", total: "Total"
+            },
+            it: {
+                greeting: "Ciao {name}, il tuo saldo attuale",
+                greetingNoName: "Ciao, il tuo saldo attuale",
+                income: "Entrate", expense: "Spese", balance: "Saldo",
+                transactions: "Transazioni", noTransactions: "Nessuna transazione questo mese",
+                addIncome: "Aggiungi Entrata", addExpense: "Aggiungi Spesa",
+                amount: "Importo", category: "Categoria", description: "Descrizione", date: "Data", save: "Salva",
+                settings: "Impostazioni", yourName: "Il tuo nome", language: "Lingua", secret: "Il tuo codice segreto",
+                balanceAlert: "Il saldo viene calcolato automaticamente",
+                months: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
+                subTitle: "Abbonamenti Mensili", addSub: "+ Aggiungi abbonamento", newSub: "Nuovo Abbonamento",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Importo (opzionale)", subDay: "Giorno del mese (opzionale)",
+                cryptoTitle: "Patrimonio Totale", cryptoName: "Crypto", cryptoAmount: "Quantità", cryptoPrice: "Prezzo attuale (USD)", add: "Aggiungi", total: "Totale"
+            }
         };
 
-        function t(key) { return translations[currentLang][key] || key; }
+        function t(key) { return translations[currentLang][key] || translations.en[key] || key; }
+
         function formatCurrency(amount) {
-            const locales = {es:'es-MX', en:'en-US', pt:'pt-BR', fr:'fr-FR', it:'it-IT'};
-            const currencies = {es:'MXN', en:'USD', pt:'BRL', fr:'EUR', it:'EUR'};
-            return new Intl.NumberFormat(locales[currentLang]||'es-MX', {style:'currency', currency:currencies[currentLang]||'MXN'}).format(amount);
+            const locales = {en:'en-US', es:'es-MX', 'pt-PT':'pt-PT', 'pt-BR':'pt-BR', fr:'fr-FR', it:'it-IT'};
+            const currencies = {en:'USD', es:'MXN', 'pt-PT':'EUR', 'pt-BR':'BRL', fr:'EUR', it:'EUR'};
+            return new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency:currencies[currentLang]||'USD'}).format(amount);
         }
+
         function getMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
 
         function updateTexts() {
@@ -215,6 +297,8 @@
             document.getElementById('labelExpense').textContent = t('expense');
             document.getElementById('labelBalance').textContent = t('balance');
             document.getElementById('transactionsTitle').textContent = t('transactions');
+            document.getElementById('subTitle').textContent = t('subTitle');
+            document.getElementById('addSubBtn').textContent = t('addSub');
             document.getElementById('labelAmount').textContent = t('amount');
             document.getElementById('labelCategory').textContent = t('category');
             document.getElementById('labelDescription').textContent = t('description');
@@ -223,14 +307,28 @@
             document.getElementById('settingsTitle').textContent = t('settings');
             document.getElementById('labelName').textContent = t('yourName');
             document.getElementById('labelLanguage').textContent = t('language');
+            document.getElementById('labelSecret').textContent = t('secret');
             document.getElementById('saveSettingsBtn').textContent = t('save');
+            document.getElementById('subModalTitle').textContent = t('newSub');
+            document.getElementById('labelSubName').textContent = t('subName');
+            document.getElementById('labelSubCategory').textContent = t('subCategory');
+            document.getElementById('labelSubAmount').textContent = t('subAmount');
+            document.getElementById('labelSubDay').textContent = t('subDay');
+            document.getElementById('saveSubBtn').textContent = t('save');
+            document.getElementById('cryptoTitle').textContent = t('cryptoTitle');
+            document.getElementById('labelCryptoName').textContent = t('cryptoName');
+            document.getElementById('labelCryptoAmount').textContent = t('cryptoAmount');
+            document.getElementById('labelCryptoPrice').textContent = t('cryptoPrice');
+            document.getElementById('saveCryptoBtn').textContent = t('add');
+            document.getElementById('cryptoTotalLabel').childNodes[0].textContent = t('total') + ': ';
             document.getElementById('language').value = currentLang;
+
             const greetingEl = document.getElementById('greeting');
             greetingEl.textContent = userName ? t('greeting').replace('{name}', userName) : t('greetingNoName');
         }
 
         function updateMonthDisplay() {
-            document.getElementById('currentMonth').textContent = `${translations[currentLang].months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            document.getElementById('currentMonth').textContent = `${t('months')[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
@@ -268,7 +366,7 @@
                 li.innerHTML = `
                     <div class="info">
                         <strong>${s.name}</strong> <span class="category-tag">${s.category}</span><br>
-                        <small>${s.day ? 'Dia ' + s.day : 'Dia não definido'}</small>
+                        <small>${s.day ? 'Day ' + s.day : 'Day not set'}</small>
                     </div>
                     <div>
                         ${s.amount ? formatCurrency(s.amount) : '—'}
@@ -294,7 +392,7 @@
             if (chartInstance) chartInstance.destroy();
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
-                data: { labels: Object.keys(cats).length ? Object.keys(cats) : ['Sin gastos'], datasets: [{ data: Object.values(cats).length ? Object.values(cats) : [1], backgroundColor: ['#e74c3c','#3498db','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22'], borderWidth: 0 }] },
+                data: { labels: Object.keys(cats).length ? Object.keys(cats) : ['No expenses'], datasets: [{ data: Object.values(cats).length ? Object.values(cats) : [1], backgroundColor: ['#e74c3c','#3498db','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22'], borderWidth: 0 }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
             });
         }
@@ -390,14 +488,14 @@
             if (!secretCode && enteredCode) {
                 secretCode = enteredCode;
                 localStorage.setItem('secretCode', secretCode);
-                alert('Código secreto guardado.');
+                alert('Secret code saved.');
             } else if (secretCode && enteredCode === secretCode) {
                 renderCryptos();
                 cryptoModal.classList.add('active');
             } else if (enteredCode && enteredCode !== secretCode) {
                 secretCode = enteredCode;
                 localStorage.setItem('secretCode', secretCode);
-                alert('Código secreto actualizado.');
+                alert('Secret code updated.');
             }
 
             settingsModal.classList.remove('active');
