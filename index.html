@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>My Accounts</title>
+    <meta name="theme-color" content="#2980b9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -191,9 +196,15 @@
                         <option value="it">Italiano</option>
                     </select>
                     <label id="labelSecret">Your secret code</label>
-                    <input type="password" id="secretCode" placeholder="Choose or enter your code">
+                    <input type="password" id="secretCode" autocomplete="off">
+                    <label id="labelNewSecret">New secret code (optional)</label>
+                    <input type="password" id="newSecretCode" autocomplete="off">
                     <button type="submit" id="saveSettingsBtn">Save</button>
                 </form>
+                <hr style="margin:16px 0;">
+                <button type="button" class="add-btn" id="exportBtn">Export backup</button>
+                <button type="button" class="add-btn" id="importBtn" style="background:#27ae60;box-shadow:0 2px 6px rgba(39,174,96,0.3);">Import backup</button>
+                <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
             </div>
         </div>
 
@@ -222,6 +233,7 @@
         let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
         let cryptos = JSON.parse(localStorage.getItem('cryptos')) || [];
         let subscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
+        let chargedSubs = JSON.parse(localStorage.getItem('chargedSubs')) || [];
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || 'en';
         let secretCode = localStorage.getItem('secretCode') || '';
@@ -231,6 +243,12 @@
             en: {
                 greeting: "Hello {name}, your current balance",
                 greetingNoName: "Hello, your current balance",
+                dayN: "Day {n}", noIncome: "No income this month", noExpenses: "No expenses this month", noExpensesChart: "No expenses",
+                subSuffix: "(subscription)", editSub: "Edit subscription", newSecret: "New secret code (optional)",
+                secretSaved: "Secret code saved.", secretUpdated: "Secret code updated.", secretWrong: "Incorrect secret code.",
+                secretCurrentNeeded: "Enter your current secret code to change it.",
+                exportData: "Export backup", importData: "Import backup", importDone: "Backup imported.",
+                importError: "The file is not a valid backup.", importConfirm: "Importing will replace the data on this device. Continue?",
                 income: "Income", expense: "Expenses", balance: "Balance", subs: "Subscriptions",
                 transactions: "Transactions", noTransactions: "No transactions this month",
                 addIncome: "Add Income", addExpense: "Add Expense",
@@ -249,6 +267,12 @@
             es: {
                 greeting: "Hola {name}, tu balance actual",
                 greetingNoName: "Hola, tu balance actual",
+                dayN: "Día {n}", noIncome: "No hay ingresos este mes", noExpenses: "No hay gastos este mes", noExpensesChart: "Sin gastos",
+                subSuffix: "(suscripción)", editSub: "Editar suscripción", newSecret: "Nuevo código secreto (opcional)",
+                secretSaved: "Código secreto guardado.", secretUpdated: "Código secreto actualizado.", secretWrong: "Código secreto incorrecto.",
+                secretCurrentNeeded: "Ingresa tu código secreto actual para cambiarlo.",
+                exportData: "Exportar copia", importData: "Importar copia", importDone: "Copia importada.",
+                importError: "El archivo no es una copia válida.", importConfirm: "Importar reemplazará los datos de este dispositivo. ¿Continuar?",
                 income: "Ingresos", expense: "Gastos", balance: "Balance", subs: "Suscripciones",
                 transactions: "Transacciones", noTransactions: "No hay transacciones este mes",
                 addIncome: "Agregar Ingreso", addExpense: "Agregar Gasto",
@@ -267,6 +291,12 @@
             "pt-PT": {
                 greeting: "Olá {name}, o teu saldo atual",
                 greetingNoName: "Olá, o teu saldo atual",
+                dayN: "Dia {n}", noIncome: "Sem receitas este mês", noExpenses: "Sem despesas este mês", noExpensesChart: "Sem despesas",
+                subSuffix: "(assinatura)", editSub: "Editar assinatura", newSecret: "Novo código secreto (opcional)",
+                secretSaved: "Código secreto guardado.", secretUpdated: "Código secreto atualizado.", secretWrong: "Código secreto incorreto.",
+                secretCurrentNeeded: "Introduz o teu código secreto atual para o alterar.",
+                exportData: "Exportar cópia", importData: "Importar cópia", importDone: "Cópia importada.",
+                importError: "O ficheiro não é uma cópia válida.", importConfirm: "Importar vai substituir os dados deste dispositivo. Continuar?",
                 income: "Receitas", expense: "Despesas", balance: "Saldo", subs: "Assinaturas",
                 transactions: "Transações", noTransactions: "Sem transações este mês",
                 addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
@@ -285,6 +315,12 @@
             "pt-BR": {
                 greeting: "Olá {name}, seu saldo atual",
                 greetingNoName: "Olá, seu saldo atual",
+                dayN: "Dia {n}", noIncome: "Nenhuma receita este mês", noExpenses: "Nenhuma despesa este mês", noExpensesChart: "Sem despesas",
+                subSuffix: "(assinatura)", editSub: "Editar assinatura", newSecret: "Novo código secreto (opcional)",
+                secretSaved: "Código secreto salvo.", secretUpdated: "Código secreto atualizado.", secretWrong: "Código secreto incorreto.",
+                secretCurrentNeeded: "Digite seu código secreto atual para alterá-lo.",
+                exportData: "Exportar backup", importData: "Importar backup", importDone: "Backup importado.",
+                importError: "O arquivo não é um backup válido.", importConfirm: "Importar vai substituir os dados deste dispositivo. Continuar?",
                 income: "Receitas", expense: "Despesas", balance: "Saldo", subs: "Assinaturas",
                 transactions: "Transações", noTransactions: "Nenhuma transação este mês",
                 addIncome: "Adicionar Receita", addExpense: "Adicionar Despesa",
@@ -303,6 +339,12 @@
             fr: {
                 greeting: "Bonjour {name}, votre solde actuel",
                 greetingNoName: "Bonjour, votre solde actuel",
+                dayN: "Jour {n}", noIncome: "Aucun revenu ce mois-ci", noExpenses: "Aucune dépense ce mois-ci", noExpensesChart: "Aucune dépense",
+                subSuffix: "(abonnement)", editSub: "Modifier l'abonnement", newSecret: "Nouveau code secret (facultatif)",
+                secretSaved: "Code secret enregistré.", secretUpdated: "Code secret mis à jour.", secretWrong: "Code secret incorrect.",
+                secretCurrentNeeded: "Saisissez votre code secret actuel pour le modifier.",
+                exportData: "Exporter une sauvegarde", importData: "Importer une sauvegarde", importDone: "Sauvegarde importée.",
+                importError: "Le fichier n'est pas une sauvegarde valide.", importConfirm: "L'import remplacera les données de cet appareil. Continuer ?",
                 income: "Revenus", expense: "Dépenses", balance: "Solde", subs: "Abonnements",
                 transactions: "Transactions", noTransactions: "Aucune transaction ce mois-ci",
                 addIncome: "Ajouter un revenu", addExpense: "Ajouter une dépense",
@@ -321,6 +363,12 @@
             it: {
                 greeting: "Ciao {name}, il tuo saldo attuale",
                 greetingNoName: "Ciao, il tuo saldo attuale",
+                dayN: "Giorno {n}", noIncome: "Nessuna entrata questo mese", noExpenses: "Nessuna spesa questo mese", noExpensesChart: "Nessuna spesa",
+                subSuffix: "(abbonamento)", editSub: "Modifica abbonamento", newSecret: "Nuovo codice segreto (facoltativo)",
+                secretSaved: "Codice segreto salvato.", secretUpdated: "Codice segreto aggiornato.", secretWrong: "Codice segreto errato.",
+                secretCurrentNeeded: "Inserisci il codice segreto attuale per cambiarlo.",
+                exportData: "Esporta backup", importData: "Importa backup", importDone: "Backup importato.",
+                importError: "Il file non è un backup valido.", importConfirm: "L'importazione sostituirà i dati di questo dispositivo. Continuare?",
                 income: "Entrate", expense: "Spese", balance: "Saldo", subs: "Abbonamenti",
                 transactions: "Transazioni", noTransactions: "Nessuna transazione questo mese",
                 addIncome: "Aggiungi Entrata", addExpense: "Aggiungi Spesa",
@@ -346,7 +394,23 @@
             return new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency:currencies[currentLang]||'USD'}).format(amount);
         }
 
+        function formatUSD(amount) {
+            const locales = {en:'en-US', es:'es-MX', 'pt-PT':'pt-PT', 'pt-BR':'pt-BR', fr:'fr-FR', it:'it-IT'};
+            return new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency:'USD'}).format(amount);
+        }
+
         function getMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
+        function localDateStr(y, m, d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+        function daysInMonth(date) { return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(); }
+        // Day a subscription is charged in the month of `date` (capped to the month length, e.g. 31 -> 28 in February)
+        function chargeDay(sub, date) { return Math.min(sub.day, daysInMonth(date)); }
+
+        function saveAll() {
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('cryptos', JSON.stringify(cryptos));
+            localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
+            localStorage.setItem('chargedSubs', JSON.stringify(chargedSubs));
+        }
 
         function updateCategoryOptions() {
             const cats = t('categories');
@@ -377,6 +441,9 @@
             document.getElementById('labelLanguage').textContent = t('language');
             document.getElementById('labelSecret').textContent = t('secret');
             document.getElementById('saveSettingsBtn').textContent = t('save');
+            document.getElementById('labelNewSecret').textContent = t('newSecret');
+            document.getElementById('exportBtn').textContent = t('exportData');
+            document.getElementById('importBtn').textContent = t('importData');
             document.getElementById('subModalTitle').textContent = t('newSub');
             document.getElementById('labelSubName').textContent = t('subName');
             document.getElementById('labelSubCategory').textContent = t('subCategory');
@@ -410,30 +477,33 @@
             return transactions.filter(t => t.date.startsWith(getMonthKey(currentDate)));
         }
 
+        // Charges every subscription whose day has already passed this month, even if the app was not opened that day.
+        // Each subscription is charged once per month; deleting the charge does not bring it back.
         function processSubscriptions() {
             const today = new Date();
-            const todayDay = today.getDate();
             const monthKey = getMonthKey(today);
-            const todayStr = today.toISOString().split('T')[0];
+            let changed = false;
 
             subscriptions.forEach(sub => {
                 if (!sub.day || !sub.amount) return;
-                if (sub.day === todayDay) {
-                    const already = transactions.some(tr => tr.subId === sub.id && tr.date.startsWith(monthKey));
-                    if (!already) {
-                        transactions.push({
-                            id: Date.now() + Math.random(),
-                            type: 'expense',
-                            amount: sub.amount,
-                            category: sub.category,
-                            description: `${sub.name} (subscription)`,
-                            date: todayStr,
-                            subId: sub.id
-                        });
-                    }
-                }
+                if (chargeDay(sub, today) > today.getDate()) return;
+                const key = `${sub.id}|${monthKey}`;
+                if (chargedSubs.includes(key)) return;
+                chargedSubs.push(key);
+                changed = true;
+                const alreadyRecorded = transactions.some(tr => tr.subId === sub.id && tr.date.startsWith(monthKey));
+                if (alreadyRecorded) return;
+                transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'expense',
+                    amount: sub.amount,
+                    category: sub.category,
+                    description: `${sub.name} ${t('subSuffix')}`,
+                    date: localDateStr(today.getFullYear(), today.getMonth(), chargeDay(sub, today)),
+                    subId: sub.id
+                });
             });
-            localStorage.setItem('transactions', JSON.stringify(transactions));
+            if (changed) saveAll();
         }
 
         function updateSummary() {
@@ -478,21 +548,22 @@
         };
 
         function renderSubscriptions() {
-            const today = new Date().getDate();
+            const now = new Date();
+            const today = now.getDate();
             const debitedList = document.getElementById('subListDebited');
             const pendingList = document.getElementById('subListPending');
             debitedList.innerHTML = '';
             pendingList.innerHTML = '';
 
-            const debited = subscriptions.filter(s => s.day && s.day <= today);
-            const pending = subscriptions.filter(s => s.day && s.day > today);
+            const debited = subscriptions.filter(s => s.day && chargeDay(s, now) <= today);
+            const pending = subscriptions.filter(s => s.day && chargeDay(s, now) > today);
 
             function renderItem(s, list) {
                 const li = document.createElement('li');
                 li.innerHTML = `
                     <div class="info">
                         <strong>${s.name}</strong> <span class="category-tag">${s.category}</span><br>
-                        <small>Day ${s.day}</small>
+                        <small>${t('dayN').replace('{n}', s.day)}</small>
                     </div>
                     <div>
                         ${formatCurrency(s.amount)}
@@ -523,7 +594,7 @@
             document.getElementById('subCategory').value = sub.category;
             document.getElementById('subAmount').value = sub.amount || '';
             document.getElementById('subDay').value = sub.day || '';
-            document.getElementById('subModalTitle').textContent = t('edit') + ' ' + t('subTitle');
+            document.getElementById('subModalTitle').textContent = t('editSub');
             document.getElementById('subsModal').classList.remove('active');
             document.getElementById('subModal').classList.add('active');
         };
@@ -532,7 +603,7 @@
             const list = document.getElementById('incomeList');
             list.innerHTML = '';
             const incomes = filterTransactions().filter(t => t.type === 'income');
-            if (!incomes.length) { list.innerHTML = '<p style="color:#999;">No income this month</p>'; return; }
+            if (!incomes.length) { list.innerHTML = `<p style="color:#999;">${t('noIncome')}</p>`; return; }
             incomes.forEach(tr => {
                 const div = document.createElement('div');
                 div.className = 'income-item';
@@ -551,7 +622,7 @@
             const list = document.getElementById('expenseList');
             list.innerHTML = '';
             const expenses = filterTransactions().filter(t => t.type === 'expense');
-            if (!expenses.length) { list.innerHTML = '<p style="color:#999;">No expenses this month</p>'; return; }
+            if (!expenses.length) { list.innerHTML = `<p style="color:#999;">${t('noExpenses')}</p>`; return; }
             expenses.forEach(tr => {
                 const div = document.createElement('div');
                 div.className = 'expense-item';
@@ -590,7 +661,7 @@
             if (chartInstance) chartInstance.destroy();
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
-                data: { labels: Object.keys(cats).length ? Object.keys(cats) : ['No expenses'], datasets: [{ data: Object.values(cats).length ? Object.values(cats) : [1], backgroundColor: ['#e74c3c','#3498db','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22'], borderWidth: 0 }] },
+                data: { labels: Object.keys(cats).length ? Object.keys(cats) : [t('noExpensesChart')], datasets: [{ data: Object.values(cats).length ? Object.values(cats) : [1], backgroundColor: ['#e74c3c','#3498db','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22'], borderWidth: 0 }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
             });
         }
@@ -604,10 +675,10 @@
                 total += value;
                 const div = document.createElement('div');
                 div.className = 'crypto-item';
-                div.innerHTML = `<div><strong>${c.name}</strong><br><small>${c.amount} × $${c.price}</small></div><div>$${value.toFixed(2)} <button onclick="removeCrypto(${i})" style="margin-left:8px;background:#e74c3c;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button></div>`;
+                div.innerHTML = `<div><strong>${c.name}</strong><br><small>${c.amount} × ${formatUSD(c.price)}</small></div><div>${formatUSD(value)} <button onclick="removeCrypto(${i})" style="margin-left:8px;background:#e74c3c;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button></div>`;
                 list.appendChild(div);
             });
-            document.getElementById('cryptoTotal').textContent = '$' + total.toFixed(2);
+            document.getElementById('cryptoTotal').textContent = formatUSD(total);
         }
 
         window.removeCrypto = function(index) {
@@ -723,6 +794,7 @@
             document.getElementById('userName').value = userName;
             document.getElementById('language').value = currentLang;
             document.getElementById('secretCode').value = '';
+            document.getElementById('newSecretCode').value = '';
             settingsModal.classList.add('active');
         });
         document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('active'));
@@ -732,28 +804,85 @@
             userName = document.getElementById('userName').value.trim();
             currentLang = document.getElementById('language').value;
             const enteredCode = document.getElementById('secretCode').value.trim();
+            const newCode = document.getElementById('newSecretCode').value.trim();
 
             localStorage.setItem('userName', userName);
             localStorage.setItem('language', currentLang);
 
-            if (!secretCode && enteredCode) {
-                secretCode = enteredCode;
+            const fail = msg => { alert(msg); refresh(); };
+            let openCrypto = false;
+
+            if (!secretCode) {
+                // No code yet: the first code entered becomes the code
+                const firstCode = newCode || enteredCode;
+                if (firstCode) {
+                    secretCode = firstCode;
+                    localStorage.setItem('secretCode', secretCode);
+                    alert(t('secretSaved'));
+                }
+            } else if (newCode) {
+                // Changing the code requires the current one
+                if (!enteredCode) return fail(t('secretCurrentNeeded'));
+                if (enteredCode !== secretCode) return fail(t('secretWrong'));
+                secretCode = newCode;
                 localStorage.setItem('secretCode', secretCode);
-                alert('Secret code saved.');
-            } else if (secretCode && enteredCode === secretCode) {
-                renderCryptos();
-                cryptoModal.classList.add('active');
-            } else if (enteredCode && enteredCode !== secretCode) {
-                secretCode = enteredCode;
-                localStorage.setItem('secretCode', secretCode);
-                alert('Secret code updated.');
+                alert(t('secretUpdated'));
+            } else if (enteredCode) {
+                // Opening Total Assets requires the correct code
+                if (enteredCode !== secretCode) return fail(t('secretWrong'));
+                openCrypto = true;
             }
 
             settingsModal.classList.remove('active');
             refresh();
+            if (openCrypto) {
+                renderCryptos();
+                cryptoModal.classList.add('active');
+            }
         });
 
         document.getElementById('closeCrypto').addEventListener('click', () => cryptoModal.classList.remove('active'));
+
+        // Backup: export/import the data as a JSON file (the secret code is not included)
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            const now = new Date();
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, transactions, cryptos, subscriptions, chargedSubs };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mis-cuentas-backup-${localDateStr(now.getFullYear(), now.getMonth(), now.getDate())}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+        document.getElementById('importFile').addEventListener('change', e => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                let data = null;
+                try { data = JSON.parse(reader.result); } catch (err) { data = null; }
+                if (!data || !Array.isArray(data.transactions) || !Array.isArray(data.subscriptions) || !Array.isArray(data.cryptos)) {
+                    alert(t('importError'));
+                    return;
+                }
+                if (!confirm(t('importConfirm'))) return;
+                transactions = data.transactions;
+                subscriptions = data.subscriptions;
+                cryptos = data.cryptos;
+                chargedSubs = Array.isArray(data.chargedSubs) ? data.chargedSubs : [];
+                if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
+                if (data.currentLang && translations[data.currentLang]) { currentLang = data.currentLang; localStorage.setItem('language', currentLang); }
+                saveAll();
+                settingsModal.classList.remove('active');
+                refresh();
+                alert(t('importDone'));
+            };
+            reader.readAsText(file);
+        });
 
         document.getElementById('cryptoForm').addEventListener('submit', e => {
             e.preventDefault();
@@ -769,6 +898,10 @@
 
         subscriptions.forEach(s => { if (!s.id) s.id = Date.now().toString() + Math.random(); });
         localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
 
         refresh();
     </script>
