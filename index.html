@@ -251,8 +251,8 @@
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || 'en';
         let secretCode = localStorage.getItem('secretCode') || '';
-        // The view always starts on the 1st of the month
-        let currentDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+        // The date being viewed (arrows move it one day at a time). Starts today.
+        let currentDate = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
 
         const translations = {
             en: {
@@ -499,10 +499,7 @@
 
         function updateMonthDisplay() {
             const months = t('months');
-            const now = new Date();
-            // Current month shows today's day; other months show the 1st
-            const day = getMonthKey(now) === getMonthKey(currentDate) ? now.getDate() : 1;
-            document.getElementById('currentMonth').textContent = `${day} ${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            document.getElementById('currentMonth').textContent = `${currentDate.getDate()} ${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
         }
 
         function filterTransactions() {
@@ -750,9 +747,21 @@
             updateChart();
         }
 
-        function goToMonth(year, month) { currentDate = new Date(year, month, 1); refresh(); }
-        document.getElementById('prevMonth').addEventListener('click', () => goToMonth(currentDate.getFullYear(), currentDate.getMonth() - 1));
-        document.getElementById('nextMonth').addEventListener('click', () => goToMonth(currentDate.getFullYear(), currentDate.getMonth() + 1));
+        // Arrows move one day at a time; the month changes when the day crosses into another month
+        function goToDay(delta) {
+            currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + delta);
+            refresh();
+        }
+        // Picking a month from the picker: today's day if it is the current month, otherwise the 1st
+        function goToMonth(year, month) {
+            const first = new Date(year, month, 1);
+            const today = new Date();
+            const sameMonth = getMonthKey(first) === getMonthKey(today);
+            currentDate = new Date(first.getFullYear(), first.getMonth(), sameMonth ? today.getDate() : 1);
+            refresh();
+        }
+        document.getElementById('prevMonth').addEventListener('click', () => goToDay(-1));
+        document.getElementById('nextMonth').addEventListener('click', () => goToDay(1));
 
         // Month picker: tap the month name to choose any month and year
         let pickerYear = new Date().getFullYear();
