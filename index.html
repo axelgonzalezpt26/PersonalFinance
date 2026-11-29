@@ -76,6 +76,13 @@
         .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
         .month-grid button { padding: 12px 4px; border: none; border-radius: 10px; background: #f1f4f8; font-size: 0.92rem; cursor: pointer; color: #222; }
         .month-grid button.current { background: #3498db; color: #fff; }
+        .welcome { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(20,30,45,0.8); align-items: center; justify-content: center; padding: 24px; }
+        .welcome.active { display: flex; }
+        .welcome-card { background: #fff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .welcome-card h1 { font-size: 1.5rem; color: #1a1a1a; margin-bottom: 12px; }
+        .welcome-card p { font-size: 1rem; line-height: 1.5; color: #444; margin-bottom: 20px; }
+        .welcome-card select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; margin-bottom: 18px; }
+        .welcome-card button { width: 100%; padding: 14px; background: #27ae60; color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
         @media (min-width: 500px) { .modal { align-items: center; } .modal-content { border-radius: 20px; max-width: 400px; } }
     </style>
 </head>
@@ -245,13 +252,23 @@
         </div>
     </div>
 
+    <!-- Welcome screen (first time only) -->
+    <div id="welcome" class="welcome">
+        <div class="welcome-card">
+            <select id="welcomeLang"></select>
+            <h1 id="welcomeTitle"></h1>
+            <p id="welcomeText"></p>
+            <button type="button" id="welcomeStart"></button>
+        </div>
+    </div>
+
     <script>
         let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
         let cryptos = JSON.parse(localStorage.getItem('cryptos')) || [];
         let subscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
         let chargedSubs = JSON.parse(localStorage.getItem('chargedSubs')) || [];
         let userName = localStorage.getItem('userName') || '';
-        let currentLang = localStorage.getItem('language') || 'en';
+        let currentLang = localStorage.getItem('language') || detectLanguage();
         const CURRENCIES = ['USD','EUR','MXN','ARS','CLP','COP','PEN','BRL','GBP','CAD','CHF'];
         let currency = localStorage.getItem('currency') || defaultCurrency(currentLang);
         let secretCode = localStorage.getItem('secretCode') || '';
@@ -263,6 +280,7 @@
                 greeting: "Hi {name}! Here is your current balance:",
                 greetingNoName: "Hi! Here is your current balance:",
                 currency: "Currency",
+                welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized. Thank you for using this tool!", welcomeStart: "Get started",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -291,6 +309,7 @@
                 greeting: "Hola {name}! Aquí está tu balance actual:",
                 greetingNoName: "Hola! Aquí está tu balance actual:",
                 currency: "Moneda",
+                welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas. ¡Gracias por usar esta herramienta!", welcomeStart: "Comenzar",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -319,6 +338,7 @@
                 greeting: "Olá {name}! Aqui está o teu saldo atual:",
                 greetingNoName: "Olá! Aqui está o teu saldo atual:",
                 currency: "Moeda",
+                welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas. Obrigado por usares esta ferramenta!", welcomeStart: "Começar",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -347,6 +367,7 @@
                 greeting: "Olá {name}! Aqui está seu saldo atual:",
                 greetingNoName: "Olá! Aqui está seu saldo atual:",
                 currency: "Moeda",
+                welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas. Obrigado por usar esta ferramenta!", welcomeStart: "Começar",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -375,6 +396,7 @@
                 greeting: "Bonjour {name} ! Voici votre solde actuel :",
                 greetingNoName: "Bonjour ! Voici votre solde actuel :",
                 currency: "Devise",
+                welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées. Merci d'utiliser cet outil !", welcomeStart: "Commencer",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -403,6 +425,7 @@
                 greeting: "Ciao {name}! Ecco il tuo saldo attuale:",
                 greetingNoName: "Ciao! Ecco il tuo saldo attuale:",
                 currency: "Valuta",
+                welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate. Grazie per aver usato questo strumento!", welcomeStart: "Inizia",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -430,6 +453,17 @@
         };
 
         function t(key) { return translations[currentLang][key] || translations.en[key] || key; }
+
+        // Language suggested on first open, based on the phone's language
+        function detectLanguage() {
+            const l = (navigator.language || 'en').toLowerCase();
+            if (l.startsWith('es')) return 'es';
+            if (l === 'pt-pt') return 'pt-PT';
+            if (l.startsWith('pt')) return 'pt-BR';
+            if (l.startsWith('fr')) return 'fr';
+            if (l.startsWith('it')) return 'it';
+            return 'en';
+        }
 
         // Default currency for each language (used until the user picks one in Settings)
         function defaultCurrency(lang) {
@@ -1047,6 +1081,36 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+
+        // Welcome screen: shown once. The user picks the language here, from the first minute.
+        const welcomeEl = document.getElementById('welcome');
+        const NATIVE_NAMES = {en:'English', es:'Español', 'pt-PT':'Português (Portugal)', 'pt-BR':'Português (Brasil)', fr:'Français', it:'Italiano'};
+        function renderWelcome() {
+            const sel = document.getElementById('welcomeLang');
+            sel.innerHTML = Object.entries(NATIVE_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+            sel.value = currentLang;
+            document.getElementById('welcomeTitle').textContent = t('welcomeTitle');
+            document.getElementById('welcomeText').textContent = t('welcomeText');
+            document.getElementById('welcomeStart').textContent = t('welcomeStart');
+        }
+        document.getElementById('welcomeLang').addEventListener('change', e => {
+            currentLang = e.target.value;
+            if (!localStorage.getItem('currency')) currency = defaultCurrency(currentLang);
+            renderWelcome();
+        });
+        document.getElementById('welcomeStart').addEventListener('click', () => {
+            localStorage.setItem('language', currentLang);
+            localStorage.setItem('currency', currency);
+            localStorage.setItem('welcomed', '1');
+            welcomeEl.classList.remove('active');
+            refresh();
+        });
+        if (!localStorage.getItem('welcomed')) {
+            // People who already use the app (they have data) skip the welcome
+            const hasData = JSON.parse(localStorage.getItem('transactions') || '[]').length > 0 || localStorage.getItem('userName');
+            if (hasData) localStorage.setItem('welcomed', '1');
+            else { renderWelcome(); welcomeEl.classList.add('active'); }
         }
 
         refresh();
