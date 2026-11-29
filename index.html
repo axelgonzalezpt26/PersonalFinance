@@ -143,11 +143,11 @@
                 <h2 id="subsModalTitle">Monthly Subscriptions</h2>
                 <button class="add-btn" id="addSubBtn">+ Add subscription</button>
                 <div class="sub-group">
-                    <h3 id="debitedTitle">Already debited</h3>
+                    <h3 id="debitedTitle">Already debited this month</h3>
                     <ul id="subListDebited"></ul>
                 </div>
                 <div class="sub-group">
-                    <h3 id="pendingTitle">To be debited</h3>
+                    <h3 id="pendingTitle">To be debited this month</h3>
                     <ul id="subListPending"></ul>
                 </div>
             </div>
@@ -164,10 +164,10 @@
                     <input type="text" id="subName" placeholder="Ex: Spotify, Netflix, Gym" required>
                     <label id="labelSubCategory">Category</label>
                     <select id="subCategory"></select>
-                    <label id="labelSubAmount">Amount (optional)</label>
-                    <input type="number" id="subAmount" step="0.01" placeholder="0.00">
-                    <label id="labelSubDay">Day of month (optional)</label>
-                    <input type="number" id="subDay" min="1" max="31" placeholder="Ex: 15">
+                    <label id="labelSubAmount">Amount</label>
+                    <input type="number" id="subAmount" step="0.01" placeholder="0.00" required>
+                    <label id="labelSubDay">Day of month</label>
+                    <input type="number" id="subDay" min="1" max="31" placeholder="Ex: 5" required>
                     <button type="submit" id="saveSubBtn">Save</button>
                 </form>
             </div>
@@ -239,9 +239,9 @@
                 balanceAlert: "Balance is calculated automatically",
                 months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
                 subTitle: "Monthly Subscriptions", addSub: "+ Add subscription", newSub: "New Subscription",
-                subName: "Name", subCategory: "Category", subAmount: "Amount (optional)", subDay: "Day of month (optional)",
+                subName: "Name", subCategory: "Category", subAmount: "Amount", subDay: "Day of month",
                 cryptoTitle: "Total Assets", cryptoName: "Crypto", cryptoAmount: "Amount", cryptoPrice: "Current price (USD)", add: "Add", total: "Total",
-                debited: "Already debited", pending: "To be debited",
+                debited: "Already debited this month", pending: "To be debited this month",
                 categories: ["Salary","Food","Transport","Entertainment","Services","Health","Other"],
                 subCategories: ["Entertainment","Health","Services","Bank","Other"],
                 incomeTitle: "Income", expenseTitle: "Expenses", edit: "Edit"
@@ -257,9 +257,9 @@
                 balanceAlert: "El balance se calcula automáticamente",
                 months: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
                 subTitle: "Suscripciones Mensuales", addSub: "+ Agregar suscripción", newSub: "Nueva Suscripción",
-                subName: "Nombre", subCategory: "Categoría", subAmount: "Monto (opcional)", subDay: "Día del mes (opcional)",
+                subName: "Nombre", subCategory: "Categoría", subAmount: "Monto", subDay: "Día del mes",
                 cryptoTitle: "Patrimonio Total", cryptoName: "Cripto", cryptoAmount: "Cantidad", cryptoPrice: "Precio actual (USD)", add: "Agregar", total: "Total",
-                debited: "Ya debitadas", pending: "Por debitar",
+                debited: "Ya debitadas este mes", pending: "Por debitar este mes",
                 categories: ["Salario","Comida","Transporte","Entretenimiento","Servicios","Salud","Otros"],
                 subCategories: ["Entretenimiento","Salud","Servicios","Banco","Otros"],
                 incomeTitle: "Ingresos", expenseTitle: "Gastos", edit: "Editar"
@@ -275,9 +275,9 @@
                 balanceAlert: "O saldo é calculado automaticamente",
                 months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
                 subTitle: "Assinaturas Mensais", addSub: "+ Adicionar assinatura", newSub: "Nova Assinatura",
-                subName: "Nome", subCategory: "Categoria", subAmount: "Valor (opcional)", subDay: "Dia do mês (opcional)",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Valor", subDay: "Dia do mês",
                 cryptoTitle: "Património Total", cryptoName: "Cripto", cryptoAmount: "Quantidade", cryptoPrice: "Preço atual (USD)", add: "Adicionar", total: "Total",
-                debited: "Já debitadas", pending: "Por debitar",
+                debited: "Já debitadas este mês", pending: "Por debitar este mês",
                 categories: ["Salário","Comida","Transporte","Entretenimento","Serviços","Saúde","Outros"],
                 subCategories: ["Entretenimento","Saúde","Serviços","Banco","Outros"],
                 incomeTitle: "Receitas", expenseTitle: "Despesas", edit: "Editar"
@@ -293,9 +293,9 @@
                 balanceAlert: "O saldo é calculado automaticamente",
                 months: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
                 subTitle: "Assinaturas Mensais", addSub: "+ Adicionar assinatura", newSub: "Nova Assinatura",
-                subName: "Nome", subCategory: "Categoria", subAmount: "Valor (opcional)", subDay: "Dia do mês (opcional)",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Valor", subDay: "Dia do mês",
                 cryptoTitle: "Patrimônio Total", cryptoName: "Cripto", cryptoAmount: "Quantidade", cryptoPrice: "Preço atual (USD)", add: "Adicionar", total: "Total",
-                debited: "Já debitadas", pending: "A debitar",
+                debited: "Já debitadas este mês", pending: "A debitar este mês",
                 categories: ["Salário","Comida","Transporte","Entretenimento","Serviços","Saúde","Outros"],
                 subCategories: ["Entretenimento","Saúde","Serviços","Banco","Outros"],
                 incomeTitle: "Receitas", expenseTitle: "Despesas", edit: "Editar"
@@ -311,9 +311,9 @@
                 balanceAlert: "Le solde est calculé automatiquement",
                 months: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
                 subTitle: "Abonnements Mensuels", addSub: "+ Ajouter un abonnement", newSub: "Nouvel Abonnement",
-                subName: "Nom", subCategory: "Catégorie", subAmount: "Montant (optionnel)", subDay: "Jour du mois (optionnel)",
+                subName: "Nom", subCategory: "Catégorie", subAmount: "Montant", subDay: "Jour du mois",
                 cryptoTitle: "Patrimoine Total", cryptoName: "Crypto", cryptoAmount: "Quantité", cryptoPrice: "Prix actuel (USD)", add: "Ajouter", total: "Total",
-                debited: "Déjà débités", pending: "À débiter",
+                debited: "Déjà débités ce mois", pending: "À débiter ce mois",
                 categories: ["Salaire","Nourriture","Transport","Divertissement","Services","Santé","Autre"],
                 subCategories: ["Divertissement","Santé","Services","Banque","Autre"],
                 incomeTitle: "Revenus", expenseTitle: "Dépenses", edit: "Modifier"
@@ -329,9 +329,9 @@
                 balanceAlert: "Il saldo viene calcolato automaticamente",
                 months: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
                 subTitle: "Abbonamenti Mensili", addSub: "+ Aggiungi abbonamento", newSub: "Nuovo Abbonamento",
-                subName: "Nome", subCategory: "Categoria", subAmount: "Importo (opzionale)", subDay: "Giorno del mese (opzionale)",
+                subName: "Nome", subCategory: "Categoria", subAmount: "Importo", subDay: "Giorno del mese",
                 cryptoTitle: "Patrimonio Totale", cryptoName: "Crypto", cryptoAmount: "Quantità", cryptoPrice: "Prezzo attuale (USD)", add: "Aggiungi", total: "Totale",
-                debited: "Già addebitati", pending: "Da addebitare",
+                debited: "Già addebitati questo mese", pending: "Da addebitare questo mese",
                 categories: ["Stipendio","Cibo","Trasporto","Intrattenimento","Servizi","Salute","Altro"],
                 subCategories: ["Intrattenimento","Salute","Servizi","Banca","Altro"],
                 incomeTitle: "Entrate", expenseTitle: "Spese", edit: "Modifica"
@@ -414,6 +414,8 @@
             const today = new Date();
             const todayDay = today.getDate();
             const monthKey = getMonthKey(today);
+            const todayStr = today.toISOString().split('T')[0];
+
             subscriptions.forEach(sub => {
                 if (!sub.day || !sub.amount) return;
                 if (sub.day === todayDay) {
@@ -424,8 +426,8 @@
                             type: 'expense',
                             amount: sub.amount,
                             category: sub.category,
-                            description: sub.name + ' (subscription)',
-                            date: today.toISOString().split('T')[0],
+                            description: `${sub.name} (subscription)`,
+                            date: todayStr,
                             subId: sub.id
                         });
                     }
@@ -481,18 +483,19 @@
             const pendingList = document.getElementById('subListPending');
             debitedList.innerHTML = '';
             pendingList.innerHTML = '';
+
             const debited = subscriptions.filter(s => s.day && s.day <= today);
-            const pending = subscriptions.filter(s => !s.day || s.day > today);
+            const pending = subscriptions.filter(s => s.day && s.day > today);
 
             function renderItem(s, list) {
                 const li = document.createElement('li');
                 li.innerHTML = `
                     <div class="info">
                         <strong>${s.name}</strong> <span class="category-tag">${s.category}</span><br>
-                        <small>${s.day ? 'Day ' + s.day : 'Day not set'}</small>
+                        <small>Day ${s.day}</small>
                     </div>
                     <div>
-                        ${s.amount ? formatCurrency(s.amount) : '—'}
+                        ${formatCurrency(s.amount)}
                         <button class="btn-small btn-edit" onclick="editSub('${s.id}')">${t('edit')}</button>
                         <button class="btn-small" onclick="removeSub('${s.id}')">X</button>
                     </div>
