@@ -200,6 +200,8 @@
                         <option value="fr">Français</option>
                         <option value="it">Italiano</option>
                     </select>
+                    <label id="labelCurrency">Currency</label>
+                    <select id="currency"></select>
                     <label id="labelSecret">Your secret code</label>
                     <input type="password" id="secretCode" autocomplete="off">
                     <label id="labelNewSecret">New secret code (optional)</label>
@@ -250,6 +252,8 @@
         let chargedSubs = JSON.parse(localStorage.getItem('chargedSubs')) || [];
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || 'en';
+        const CURRENCIES = ['USD','EUR','MXN','ARS','CLP','COP','PEN','BRL','GBP','CAD','CHF'];
+        let currency = localStorage.getItem('currency') || defaultCurrency(currentLang);
         let secretCode = localStorage.getItem('secretCode') || '';
         // The date being viewed (arrows move it one day at a time). Starts today.
         let currentDate = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
@@ -258,6 +262,7 @@
             en: {
                 greeting: "Hi {name}! Here is your current balance:",
                 greetingNoName: "Hi! Here is your current balance:",
+                currency: "Currency",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -285,6 +290,7 @@
             es: {
                 greeting: "Hola {name}! Aquí está tu balance actual:",
                 greetingNoName: "Hola! Aquí está tu balance actual:",
+                currency: "Moneda",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -312,6 +318,7 @@
             "pt-PT": {
                 greeting: "Olá {name}! Aqui está o teu saldo atual:",
                 greetingNoName: "Olá! Aqui está o teu saldo atual:",
+                currency: "Moeda",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -339,6 +346,7 @@
             "pt-BR": {
                 greeting: "Olá {name}! Aqui está seu saldo atual:",
                 greetingNoName: "Olá! Aqui está seu saldo atual:",
+                currency: "Moeda",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -366,6 +374,7 @@
             fr: {
                 greeting: "Bonjour {name} ! Voici votre solde actuel :",
                 greetingNoName: "Bonjour ! Voici votre solde actuel :",
+                currency: "Devise",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -393,6 +402,7 @@
             it: {
                 greeting: "Ciao {name}! Ecco il tuo saldo attuale:",
                 greetingNoName: "Ciao! Ecco il tuo saldo attuale:",
+                currency: "Valuta",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -421,15 +431,26 @@
 
         function t(key) { return translations[currentLang][key] || translations.en[key] || key; }
 
-        function formatCurrency(amount) {
-            const locales = {en:'en-US', es:'es-MX', 'pt-PT':'pt-PT', 'pt-BR':'pt-BR', fr:'fr-FR', it:'it-IT'};
-            const currencies = {en:'USD', es:'MXN', 'pt-PT':'EUR', 'pt-BR':'BRL', fr:'EUR', it:'EUR'};
-            return new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency:currencies[currentLang]||'USD'}).format(amount);
+        // Default currency for each language (used until the user picks one in Settings)
+        function defaultCurrency(lang) {
+            return {en:'USD', es:'MXN', 'pt-PT':'EUR', 'pt-BR':'BRL', fr:'EUR', it:'EUR'}[lang] || 'USD';
         }
 
-        function formatUSD(amount) {
+        // Number format follows the language; the currency symbol is shown as usually written (€, $, £, US$...)
+        function formatCurrency(amount) {
             const locales = {en:'en-US', es:'es-MX', 'pt-PT':'pt-PT', 'pt-BR':'pt-BR', fr:'fr-FR', it:'it-IT'};
-            return new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency:'USD'}).format(amount);
+            const parts = new Intl.NumberFormat(locales[currentLang]||'en-US', {style:'currency', currency}).formatToParts(amount);
+            const symbol = new Intl.NumberFormat('en-US', {style:'currency', currency}).formatToParts(0).find(p => p.type === 'currency').value;
+            return parts.map(p => p.type === 'currency' ? symbol : p.value).join('');
+        }
+
+        // Currency picker in Settings, with names in the current language
+        function fillCurrencyOptions() {
+            const locale = {en:'en-US', es:'es-MX', 'pt-PT':'pt-PT', 'pt-BR':'pt-BR', fr:'fr-FR', it:'it-IT'}[currentLang] || 'en-US';
+            const names = new Intl.DisplayNames([locale], { type: 'currency' });
+            const sel = document.getElementById('currency');
+            sel.innerHTML = CURRENCIES.map(c => `<option value="${c}">${c} - ${names.of(c)}</option>`).join('');
+            sel.value = currency;
         }
 
         function getMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
@@ -472,6 +493,8 @@
             document.getElementById('labelSecret').textContent = t('secret');
             document.getElementById('saveSettingsBtn').textContent = t('save');
             document.getElementById('labelNewSecret').textContent = t('newSecret');
+            document.getElementById('labelCurrency').textContent = t('currency');
+            fillCurrencyOptions();
             document.getElementById('exportBtn').textContent = t('exportData');
             document.getElementById('importBtn').textContent = t('importData');
             document.getElementById('subModalTitle').textContent = t('newSub');
@@ -483,7 +506,7 @@
             document.getElementById('cryptoTitle').textContent = t('cryptoTitle');
             document.getElementById('labelCryptoName').textContent = t('cryptoName');
             document.getElementById('labelCryptoAmount').textContent = t('cryptoAmount');
-            document.getElementById('labelCryptoPrice').textContent = t('cryptoPrice');
+            document.getElementById('labelCryptoPrice').textContent = t('cryptoPrice').replace('USD', currency);
             document.getElementById('saveCryptoBtn').textContent = t('add');
             document.getElementById('cryptoTotalLabel').childNodes[0].textContent = t('total') + ': ';
             document.getElementById('incomeModalTitle').textContent = t('incomeTitle');
@@ -727,10 +750,10 @@
                 total += value;
                 const div = document.createElement('div');
                 div.className = 'crypto-item';
-                div.innerHTML = `<div><strong>${c.name}</strong><br><small>${c.amount} × ${formatUSD(c.price)}</small></div><div>${formatUSD(value)} <button onclick="removeCrypto(${i})" style="margin-left:8px;background:#e74c3c;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button></div>`;
+                div.innerHTML = `<div><strong>${c.name}</strong><br><small>${c.amount} × ${formatCurrency(c.price)}</small></div><div>${formatCurrency(value)} <button onclick="removeCrypto(${i})" style="margin-left:8px;background:#e74c3c;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button></div>`;
                 list.appendChild(div);
             });
-            document.getElementById('cryptoTotal').textContent = formatUSD(total);
+            document.getElementById('cryptoTotal').textContent = formatCurrency(total);
         }
 
         window.removeCrypto = function(index) {
@@ -911,6 +934,7 @@
             document.getElementById('language').value = currentLang;
             document.getElementById('secretCode').value = '';
             document.getElementById('newSecretCode').value = '';
+            document.getElementById('currency').value = currency;
             settingsModal.classList.add('active');
         });
         document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('active'));
@@ -919,6 +943,8 @@
             e.preventDefault();
             userName = document.getElementById('userName').value.trim();
             currentLang = document.getElementById('language').value;
+            currency = document.getElementById('currency').value;
+            localStorage.setItem('currency', currency);
             const enteredCode = document.getElementById('secretCode').value.trim();
             const newCode = document.getElementById('newSecretCode').value.trim();
 
@@ -962,7 +988,7 @@
         // Backup: export/import the data as a JSON file (the secret code is not included)
         document.getElementById('exportBtn').addEventListener('click', () => {
             const now = new Date();
-            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, transactions, cryptos, subscriptions, chargedSubs };
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, transactions, cryptos, subscriptions, chargedSubs };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -991,6 +1017,7 @@
                 cryptos = data.cryptos;
                 chargedSubs = Array.isArray(data.chargedSubs) ? data.chargedSubs : [];
                 if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
+                if (data.currency && CURRENCIES.includes(data.currency)) { currency = data.currency; localStorage.setItem('currency', currency); }
                 if (data.currentLang && translations[data.currentLang]) { currentLang = data.currentLang; localStorage.setItem('language', currentLang); }
                 saveAll();
                 settingsModal.classList.remove('active');
