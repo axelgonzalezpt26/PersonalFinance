@@ -1,6 +1,6 @@
 // Network-first: always fetch the latest version from GitHub Pages when online,
 // and fall back to the last cached copy only when offline.
-const CACHE = 'mis-cuentas-v1';
+const CACHE = 'mis-cuentas-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -15,7 +15,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    // 'no-cache' makes the browser check the server instead of reusing an old copy
+    fetch(event.request, { cache: 'no-cache' })
       .then(response => {
         const copy = response.clone();
         caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});

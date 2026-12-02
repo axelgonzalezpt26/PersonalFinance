@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>My Accounts</title>
+    <script>
+        // Apply the saved theme before the page is drawn, so it never flashes the default look
+        try { var __theme = localStorage.getItem('theme'); if (__theme) document.documentElement.dataset.theme = __theme; } catch (e) {}
+    </script>
     <meta name="theme-color" content="#2980b9">
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="manifest" href="manifest.webmanifest">
