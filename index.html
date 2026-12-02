@@ -1207,6 +1207,26 @@
         }
         document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.screen)));
 
+        // Swipe left (Home -> To-dos) and swipe right (To-dos -> Home).
+        // Swipes starting at the very edge are left to the phone's back gesture.
+        let swipeX = null, swipeY = null;
+        document.addEventListener('touchstart', e => {
+            const x = e.touches[0].clientX;
+            swipeX = x > 24 ? x : null;
+            swipeY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (swipeX === null) return;
+            const dx = e.changedTouches[0].clientX - swipeX;
+            const dy = e.changedTouches[0].clientY - swipeY;
+            swipeX = null;
+            if (document.querySelector('.modal.active, .welcome.active')) return;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            const current = document.querySelector('.screen.active').id;
+            if (dx < 0 && current === 'screenHome') showScreen('screenTodos');
+            else if (dx > 0 && current === 'screenTodos') showScreen('screenHome');
+        }, { passive: true });
+
         document.getElementById('closeTodoForm').addEventListener('click', () => todoFormModal.classList.remove('active'));
         document.getElementById('addTodoBtn').addEventListener('click', () => {
             document.getElementById('todoEditId').value = '';
