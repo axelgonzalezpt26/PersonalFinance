@@ -28,7 +28,7 @@
             -webkit-backdrop-filter: blur(6px) grayscale(0.75);
             z-index: -1;
         }
-        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 90px; min-height: 100vh; }
+        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 50px; min-height: 100vh; }
         header { text-align: center; margin-bottom: 18px; position: relative; }
         .settings-btn {
             position: absolute; top: 4px; left: 0;
@@ -81,10 +81,6 @@
         .screen-head { text-align: center; margin: 6px 0 16px; }
         .screen-head h1 { font-size: 1.5rem; color: #1a1a1a; font-weight: 650; }
         .screen-head p { color: #333; font-size: 0.95rem; font-weight: 500; margin-top: 4px; text-shadow: 0 0 6px rgba(255,255,255,0.8); }
-        .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex; background: rgba(255,255,255,0.97); box-shadow: 0 -2px 12px rgba(0,0,0,0.1); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
-        .tab { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #7f8c8d; font-size: 0.8rem; cursor: pointer; padding: 6px 0; }
-        .tab .ico { font-size: 1.35rem; }
-        .tab.active { color: #2980b9; font-weight: 600; }
         .todo-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
         .todo-item input[type=checkbox] { width: 22px; height: 22px; accent-color: #27ae60; flex-shrink: 0; }
         .todo-item .txt { flex: 1; word-break: break-word; }
@@ -291,12 +287,6 @@
                 </form>
             </div>
         </div>
-
-    <!-- Barra inferior para cambiar de pantalla -->
-    <nav class="tabbar">
-        <button class="tab active" data-screen="screenHome" id="tabHome"><span class="ico">🏠</span><span id="tabHomeLbl">Home</span></button>
-        <button class="tab" data-screen="screenTodos" id="tabTodos"><span class="ico">✅</span><span id="tabTodosLbl">To-dos</span></button>
-    </nav>
 
     <!-- Welcome screen (first time only) -->
     <div id="welcome" class="welcome">
@@ -582,8 +572,6 @@
             document.getElementById('labelNewSecret').textContent = t('newSecret');
             document.getElementById('labelCurrency').textContent = t('currency');
             fillCurrencyOptions();
-            document.getElementById('tabHomeLbl').textContent = t('home');
-            document.getElementById('tabTodosLbl').textContent = t('todos');
             document.getElementById('todoScreenTitle').textContent = t('todos');
             document.getElementById('addTodoBtn').textContent = t('addTodo');
             document.getElementById('labelTodoText').textContent = t('todoTask');
@@ -673,6 +661,11 @@
             document.getElementById('subsCount').textContent = subscriptions.filter(s => !s.startMonth || s.startMonth <= viewKey).length;
         }
 
+        // Newest first: by date, and for the same day, the most recently added first
+        function sortTx(list) {
+            return list.sort((a, b) => b.date.localeCompare(a.date) || Number(b.id) - Number(a.id));
+        }
+
         // Title for a transaction: subscription debits get their own title
         function txTitle(tr) {
             return tr.subId ? t('subDebited').replace('{name}', tr.subName || tr.description || '') : tr.category;
@@ -681,7 +674,7 @@
         function renderTransactions() {
             const list = document.getElementById('transactionList');
             list.innerHTML = '';
-            const monthly = filterTransactions().sort((a,b) => new Date(b.date) - new Date(a.date));
+            const monthly = sortTx(filterTransactions());
             if (!monthly.length) { list.innerHTML = `<li style="justify-content:center;color:#999;">${t('noTransactions')}</li>`; return; }
             monthly.forEach(tr => {
                 const li = document.createElement('li');
@@ -767,7 +760,7 @@
         function renderIncomeList() {
             const list = document.getElementById('incomeList');
             list.innerHTML = '';
-            const incomes = filterTransactions().filter(t => t.type === 'income');
+            const incomes = sortTx(filterTransactions().filter(t => t.type === 'income'));
             if (!incomes.length) { list.innerHTML = `<p style="color:#999;">${t('noIncome')}</p>`; return; }
             incomes.forEach(tr => {
                 const div = document.createElement('div');
@@ -786,7 +779,7 @@
         function renderExpenseList() {
             const list = document.getElementById('expenseList');
             list.innerHTML = '';
-            const expenses = filterTransactions().filter(t => t.type === 'expense');
+            const expenses = sortTx(filterTransactions().filter(t => t.type === 'expense'));
             if (!expenses.length) { list.innerHTML = `<p style="color:#999;">${t('noExpenses')}</p>`; return; }
             expenses.forEach(tr => {
                 const div = document.createElement('div');
@@ -1201,11 +1194,9 @@
         // Switch between the Home and To-dos screens
         function showScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-            document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.screen === id));
             if (id === 'screenTodos') renderTodoList();
             window.scrollTo(0, 0);
         }
-        document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.screen)));
 
         // Swipe left (Home -> To-dos) and swipe right (To-dos -> Home).
         // Swipes starting at the very edge are left to the phone's back gesture.
