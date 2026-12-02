@@ -28,7 +28,7 @@
             -webkit-backdrop-filter: blur(6px) grayscale(0.75);
             z-index: -1;
         }
-        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 50px; min-height: 100vh; }
+        .app { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 90px; min-height: 100vh; }
         header { text-align: center; margin-bottom: 18px; position: relative; }
         .settings-btn {
             position: absolute; top: 4px; left: 0;
@@ -76,9 +76,15 @@
         .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
         .month-grid button { padding: 12px 4px; border: none; border-radius: 10px; background: #f1f4f8; font-size: 0.92rem; cursor: pointer; color: #222; }
         .month-grid button.current { background: #3498db; color: #fff; }
-        .todo-card { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.96); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor: pointer; }
-        .todo-card .label { font-weight: 600; color: #1a1a1a; }
-        .todo-card .count { font-size: 0.85rem; color: #7f8c8d; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+        .screen-head { text-align: center; margin: 6px 0 16px; }
+        .screen-head h1 { font-size: 1.5rem; color: #1a1a1a; font-weight: 650; }
+        .screen-head p { color: #333; font-size: 0.95rem; font-weight: 500; margin-top: 4px; text-shadow: 0 0 6px rgba(255,255,255,0.8); }
+        .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex; background: rgba(255,255,255,0.97); box-shadow: 0 -2px 12px rgba(0,0,0,0.1); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
+        .tab { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #7f8c8d; font-size: 0.8rem; cursor: pointer; padding: 6px 0; }
+        .tab .ico { font-size: 1.35rem; }
+        .tab.active { color: #2980b9; font-weight: 600; }
         .todo-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
         .todo-item input[type=checkbox] { width: 22px; height: 22px; accent-color: #27ae60; flex-shrink: 0; }
         .todo-item .txt { flex: 1; word-break: break-word; }
@@ -96,6 +102,7 @@
 </head>
 <body>
     <div class="app">
+        <div id="screenHome" class="screen active">
         <header>
             <button class="settings-btn" id="settingsBtn">⚙</button>
             <div class="greeting" id="greeting"></div>
@@ -113,14 +120,21 @@
             <div class="card subs" id="cardSubs"><span class="label" id="labelSubs">Subscriptions</span><span class="amount" id="subsCount">0</span></div>
         </div>
 
-        <div class="todo-card" id="cardTodos"><span class="label" id="labelTodos"></span><span class="count" id="todoCount"></span></div>
-
         <div class="chart-container"><canvas id="expenseChart"></canvas></div>
 
         <div class="section transactions">
             <h2 id="transactionsTitle">Transactions</h2>
             <ul id="transactionList"></ul>
         </div>
+
+        </div>
+
+        <!-- Pantalla Pendientes -->
+        <section id="screenTodos" class="screen">
+            <div class="screen-head"><h1 id="todoScreenTitle"></h1><p id="todoCount"></p></div>
+            <button class="add-btn" id="addTodoBtn">+ Add</button>
+            <div id="todoList"></div>
+        </section>
 
         <!-- Modal transacciones -->
         <div id="modal" class="modal">
@@ -262,17 +276,7 @@
         </div>
     </div>
 
-    <!-- Modal pendientes -->
-        <div id="todoModal" class="modal">
-            <div class="modal-content">
-                <span class="close" id="closeTodo">&times;</span>
-                <h2 id="todoModalTitle">To-dos</h2>
-                <button class="add-btn" id="addTodoBtn">+ Add</button>
-                <div id="todoList"></div>
-            </div>
-        </div>
-
-        <!-- Modal pendiente (formulario) -->
+    <!-- Modal pendiente (formulario) -->
         <div id="todoFormModal" class="modal">
             <div class="modal-content">
                 <span class="close" id="closeTodoForm">&times;</span>
@@ -287,6 +291,12 @@
                 </form>
             </div>
         </div>
+
+    <!-- Barra inferior para cambiar de pantalla -->
+    <nav class="tabbar">
+        <button class="tab active" data-screen="screenHome" id="tabHome"><span class="ico">🏠</span><span id="tabHomeLbl">Home</span></button>
+        <button class="tab" data-screen="screenTodos" id="tabTodos"><span class="ico">✅</span><span id="tabTodosLbl">To-dos</span></button>
+    </nav>
 
     <!-- Welcome screen (first time only) -->
     <div id="welcome" class="welcome">
@@ -318,7 +328,7 @@
                 greetingNoName: "Hi! Here is your current balance:",
                 currency: "Currency",
                 welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized.", welcomeStart: "Get started",
-                todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
+                home: "Home", todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -348,7 +358,7 @@
                 greetingNoName: "Hola! Aquí está tu balance actual:",
                 currency: "Moneda",
                 welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas.", welcomeStart: "Comenzar",
-                todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
+                home: "Inicio", todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -378,7 +388,7 @@
                 greetingNoName: "Olá! Aqui está o teu saldo atual:",
                 currency: "Moeda",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas.", welcomeStart: "Começar",
-                todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
+                home: "Início", todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -408,7 +418,7 @@
                 greetingNoName: "Olá! Aqui está seu saldo atual:",
                 currency: "Moeda",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas.", welcomeStart: "Começar",
-                todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
+                home: "Início", todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -438,7 +448,7 @@
                 greetingNoName: "Bonjour ! Voici votre solde actuel :",
                 currency: "Devise",
                 welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées.", welcomeStart: "Commencer",
-                todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
+                home: "Accueil", todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -468,7 +478,7 @@
                 greetingNoName: "Ciao! Ecco il tuo saldo attuale:",
                 currency: "Valuta",
                 welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate.", welcomeStart: "Inizia",
-                todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
+                home: "Home", todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -572,8 +582,9 @@
             document.getElementById('labelNewSecret').textContent = t('newSecret');
             document.getElementById('labelCurrency').textContent = t('currency');
             fillCurrencyOptions();
-            document.getElementById('labelTodos').textContent = t('todos');
-            document.getElementById('todoModalTitle').textContent = t('todos');
+            document.getElementById('tabHomeLbl').textContent = t('home');
+            document.getElementById('tabTodosLbl').textContent = t('todos');
+            document.getElementById('todoScreenTitle').textContent = t('todos');
             document.getElementById('addTodoBtn').textContent = t('addTodo');
             document.getElementById('labelTodoText').textContent = t('todoTask');
             document.getElementById('labelTodoDate').textContent = t('todoDateLabel');
@@ -1136,7 +1147,6 @@
         }
 
         // ---- Pendientes (to-do list) ----
-        const todoModal = document.getElementById('todoModal');
         const todoFormModal = document.getElementById('todoFormModal');
         const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1184,24 +1194,26 @@
             document.getElementById('todoText').value = td.text;
             document.getElementById('todoDate').value = td.date || '';
             document.getElementById('todoFormTitle').textContent = t('editTodo');
-            setBack(todoFormModal, todoModal);
-            todoModal.classList.remove('active');
+            setBack(todoFormModal, null);
             todoFormModal.classList.add('active');
         };
 
-        document.getElementById('cardTodos').addEventListener('click', () => {
-            renderTodoList();
-            todoModal.classList.add('active');
-        });
-        document.getElementById('closeTodo').addEventListener('click', () => todoModal.classList.remove('active'));
+        // Switch between the Home and To-dos screens
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+            document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.screen === id));
+            if (id === 'screenTodos') renderTodoList();
+            window.scrollTo(0, 0);
+        }
+        document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.screen)));
+
         document.getElementById('closeTodoForm').addEventListener('click', () => todoFormModal.classList.remove('active'));
         document.getElementById('addTodoBtn').addEventListener('click', () => {
             document.getElementById('todoEditId').value = '';
             document.getElementById('todoText').value = '';
             document.getElementById('todoDate').value = '';
             document.getElementById('todoFormTitle').textContent = t('newTodo');
-            setBack(todoFormModal, todoModal);
-            todoModal.classList.remove('active');
+            setBack(todoFormModal, null);
             todoFormModal.classList.add('active');
         });
         document.getElementById('todoForm').addEventListener('submit', e => {
@@ -1220,7 +1232,6 @@
             setBack(todoFormModal, null);
             todoFormModal.classList.remove('active');
             renderTodoList(); renderTodoCount();
-            todoModal.classList.add('active');
         });
 
         // Welcome screen: shown once. The user picks the language here, from the first minute.
