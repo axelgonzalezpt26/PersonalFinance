@@ -76,6 +76,14 @@
         .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
         .month-grid button { padding: 12px 4px; border: none; border-radius: 10px; background: #f1f4f8; font-size: 0.92rem; cursor: pointer; color: #222; }
         .month-grid button.current { background: #3498db; color: #fff; }
+        .todo-card { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.96); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor: pointer; }
+        .todo-card .label { font-weight: 600; color: #1a1a1a; }
+        .todo-card .count { font-size: 0.85rem; color: #7f8c8d; }
+        .todo-item { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .todo-item input[type=checkbox] { width: 22px; height: 22px; accent-color: #27ae60; flex-shrink: 0; }
+        .todo-item .txt { flex: 1; word-break: break-word; }
+        .todo-item small { color: #7f8c8d; }
+        .todo-item.done .txt { text-decoration: line-through; color: #999; }
         .welcome { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(20,30,45,0.8); align-items: center; justify-content: center; padding: 24px; }
         .welcome.active { display: flex; }
         .welcome-card { background: #fff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
@@ -104,6 +112,8 @@
             <div class="card balance" id="cardBalance"><span class="label" id="labelBalance">Balance</span><span class="amount" id="balance">$0</span></div>
             <div class="card subs" id="cardSubs"><span class="label" id="labelSubs">Subscriptions</span><span class="amount" id="subsCount">0</span></div>
         </div>
+
+        <div class="todo-card" id="cardTodos"><span class="label" id="labelTodos"></span><span class="count" id="todoCount"></span></div>
 
         <div class="chart-container"><canvas id="expenseChart"></canvas></div>
 
@@ -252,6 +262,32 @@
         </div>
     </div>
 
+    <!-- Modal pendientes -->
+        <div id="todoModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeTodo">&times;</span>
+                <h2 id="todoModalTitle">To-dos</h2>
+                <button class="add-btn" id="addTodoBtn">+ Add</button>
+                <div id="todoList"></div>
+            </div>
+        </div>
+
+        <!-- Modal pendiente (formulario) -->
+        <div id="todoFormModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeTodoForm">&times;</span>
+                <h2 id="todoFormTitle">New to-do</h2>
+                <form id="todoForm">
+                    <input type="hidden" id="todoEditId">
+                    <label id="labelTodoText">Task</label>
+                    <input type="text" id="todoText" required>
+                    <label id="labelTodoDate">Date (optional)</label>
+                    <input type="date" id="todoDate">
+                    <button type="submit" id="saveTodoBtn">Save</button>
+                </form>
+            </div>
+        </div>
+
     <!-- Welcome screen (first time only) -->
     <div id="welcome" class="welcome">
         <div class="welcome-card">
@@ -267,6 +303,7 @@
         let cryptos = JSON.parse(localStorage.getItem('cryptos')) || [];
         let subscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
         let chargedSubs = JSON.parse(localStorage.getItem('chargedSubs')) || [];
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || detectLanguage();
         const CURRENCIES = ['USD','EUR','MXN','ARS','CLP','COP','PEN','BRL','GBP','CAD','CHF'];
@@ -281,6 +318,7 @@
                 greetingNoName: "Hi! Here is your current balance:",
                 currency: "Currency",
                 welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized.", welcomeStart: "Get started",
+                todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -310,6 +348,7 @@
                 greetingNoName: "Hola! Aquí está tu balance actual:",
                 currency: "Moneda",
                 welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas.", welcomeStart: "Comenzar",
+                todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -339,6 +378,7 @@
                 greetingNoName: "Olá! Aqui está o teu saldo atual:",
                 currency: "Moeda",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas.", welcomeStart: "Começar",
+                todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -368,6 +408,7 @@
                 greetingNoName: "Olá! Aqui está seu saldo atual:",
                 currency: "Moeda",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas.", welcomeStart: "Começar",
+                todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -397,6 +438,7 @@
                 greetingNoName: "Bonjour ! Voici votre solde actuel :",
                 currency: "Devise",
                 welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées.", welcomeStart: "Commencer",
+                todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -426,6 +468,7 @@
                 greetingNoName: "Ciao! Ecco il tuo saldo attuale:",
                 currency: "Valuta",
                 welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate.", welcomeStart: "Inizia",
+                todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -529,6 +572,12 @@
             document.getElementById('labelNewSecret').textContent = t('newSecret');
             document.getElementById('labelCurrency').textContent = t('currency');
             fillCurrencyOptions();
+            document.getElementById('labelTodos').textContent = t('todos');
+            document.getElementById('todoModalTitle').textContent = t('todos');
+            document.getElementById('addTodoBtn').textContent = t('addTodo');
+            document.getElementById('labelTodoText').textContent = t('todoTask');
+            document.getElementById('labelTodoDate').textContent = t('todoDateLabel');
+            document.getElementById('saveTodoBtn').textContent = t('save');
             document.getElementById('exportBtn').textContent = t('exportData');
             document.getElementById('importBtn').textContent = t('importData');
             document.getElementById('subModalTitle').textContent = t('newSub');
@@ -798,6 +847,7 @@
 
         function refresh() {
             updateTexts();
+            renderTodoCount();
             updateMonthDisplay();
             updateSummary();
             renderTransactions();
@@ -1022,7 +1072,7 @@
         // Backup: export/import the data as a JSON file (the secret code is not included)
         document.getElementById('exportBtn').addEventListener('click', () => {
             const now = new Date();
-            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, transactions, cryptos, subscriptions, chargedSubs };
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, transactions, cryptos, subscriptions, chargedSubs, todos };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1050,6 +1100,8 @@
                 subscriptions = data.subscriptions.map(s => ({ ...s, startMonth: s.startMonth || getMonthKey(new Date()) }));
                 cryptos = data.cryptos;
                 chargedSubs = Array.isArray(data.chargedSubs) ? data.chargedSubs : [];
+                todos = Array.isArray(data.todos) ? data.todos : [];
+                saveTodos();
                 if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
                 if (data.currency && CURRENCIES.includes(data.currency)) { currency = data.currency; localStorage.setItem('currency', currency); }
                 if (data.currentLang && translations[data.currentLang]) { currentLang = data.currentLang; localStorage.setItem('language', currentLang); }
@@ -1082,6 +1134,94 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
         }
+
+        // ---- Pendientes (to-do list) ----
+        const todoModal = document.getElementById('todoModal');
+        const todoFormModal = document.getElementById('todoFormModal');
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function saveTodos() { localStorage.setItem('todos', JSON.stringify(todos)); }
+
+        function renderTodoCount() {
+            const done = todos.filter(x => x.done).length;
+            document.getElementById('todoCount').textContent = t('todoSummary').replace('{p}', todos.length - done).replace('{d}', done);
+        }
+
+        // Pending first, then done; each group ordered by date (undated last)
+        function renderTodoList() {
+            const list = document.getElementById('todoList');
+            list.innerHTML = '';
+            if (!todos.length) { list.innerHTML = `<p style="color:#999;">${t('noTodos')}</p>`; return; }
+            const key = td => td.date || '9999-12-31';
+            [...todos].sort((a, b) => (a.done - b.done) || key(a).localeCompare(key(b))).forEach(td => {
+                const div = document.createElement('div');
+                div.className = 'todo-item' + (td.done ? ' done' : '');
+                div.innerHTML = `
+                    <input type="checkbox" ${td.done ? 'checked' : ''} onchange="toggleTodo('${td.id}')">
+                    <div class="txt">${esc(td.text)}${td.date ? `<br><small>${td.date}</small>` : ''}</div>
+                    <button class="btn-small btn-edit" onclick="editTodo('${td.id}')">${t('edit')}</button>
+                    <button class="btn-small" onclick="deleteTodo('${td.id}')">X</button>`;
+                list.appendChild(div);
+            });
+        }
+
+        window.toggleTodo = function(id) {
+            const td = todos.find(x => x.id == id);
+            if (!td) return;
+            td.done = !td.done;
+            saveTodos(); renderTodoList(); renderTodoCount();
+        };
+
+        window.deleteTodo = function(id) {
+            todos = todos.filter(x => x.id != id);
+            saveTodos(); renderTodoList(); renderTodoCount();
+        };
+
+        window.editTodo = function(id) {
+            const td = todos.find(x => x.id == id);
+            if (!td) return;
+            document.getElementById('todoEditId').value = td.id;
+            document.getElementById('todoText').value = td.text;
+            document.getElementById('todoDate').value = td.date || '';
+            document.getElementById('todoFormTitle').textContent = t('editTodo');
+            setBack(todoFormModal, todoModal);
+            todoModal.classList.remove('active');
+            todoFormModal.classList.add('active');
+        };
+
+        document.getElementById('cardTodos').addEventListener('click', () => {
+            renderTodoList();
+            todoModal.classList.add('active');
+        });
+        document.getElementById('closeTodo').addEventListener('click', () => todoModal.classList.remove('active'));
+        document.getElementById('closeTodoForm').addEventListener('click', () => todoFormModal.classList.remove('active'));
+        document.getElementById('addTodoBtn').addEventListener('click', () => {
+            document.getElementById('todoEditId').value = '';
+            document.getElementById('todoText').value = '';
+            document.getElementById('todoDate').value = '';
+            document.getElementById('todoFormTitle').textContent = t('newTodo');
+            setBack(todoFormModal, todoModal);
+            todoModal.classList.remove('active');
+            todoFormModal.classList.add('active');
+        });
+        document.getElementById('todoForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const editId = document.getElementById('todoEditId').value;
+            const text = document.getElementById('todoText').value.trim();
+            const date = document.getElementById('todoDate').value;
+            if (!text) return;
+            if (editId) {
+                const td = todos.find(x => x.id == editId);
+                if (td) { td.text = text; td.date = date; }
+            } else {
+                todos.push({ id: Date.now(), text, date, done: false });
+            }
+            saveTodos();
+            setBack(todoFormModal, null);
+            todoFormModal.classList.remove('active');
+            renderTodoList(); renderTodoCount();
+            todoModal.classList.add('active');
+        });
 
         // Welcome screen: shown once. The user picks the language here, from the first minute.
         const welcomeEl = document.getElementById('welcome');
