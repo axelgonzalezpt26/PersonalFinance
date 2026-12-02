@@ -94,6 +94,39 @@
         .welcome-card select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; margin-bottom: 18px; }
         .welcome-card button { width: 100%; padding: 14px; background: #27ae60; color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
         @media (min-width: 500px) { .modal { align-items: center; } .modal-content { border-radius: 20px; max-width: 400px; } }
+
+        /* ---- Temas (todos excepto "classic") ---- */
+        html[data-theme]:not([data-theme="classic"]) body { background: var(--bg) !important; font-family: var(--font); color: var(--ink); }
+        html[data-theme]:not([data-theme="classic"]) body::before { background: var(--overlay) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        html[data-theme]:not([data-theme="classic"]) .greeting { color: var(--ink); font-family: var(--font); }
+        html[data-theme]:not([data-theme="classic"]) #currentMonth { color: var(--ink); border-bottom-color: var(--accent); }
+        html[data-theme]:not([data-theme="classic"]) .month-selector button, html[data-theme]:not([data-theme="classic"]) .settings-btn { background: var(--panel) !important; color: var(--ink) !important; border: 1px solid var(--border) !important; box-shadow: var(--shadow) !important; }
+        html[data-theme]:not([data-theme="classic"]) .card, html[data-theme]:not([data-theme="classic"]) .chart-container, html[data-theme]:not([data-theme="classic"]) #transactionList li, html[data-theme]:not([data-theme="classic"]) #subListDebited li, html[data-theme]:not([data-theme="classic"]) #subListPending li, html[data-theme]:not([data-theme="classic"]) .income-item, html[data-theme]:not([data-theme="classic"]) .expense-item, html[data-theme]:not([data-theme="classic"]) .crypto-item, html[data-theme]:not([data-theme="classic"]) .todo-item, html[data-theme]:not([data-theme="classic"]) .welcome-card, html[data-theme]:not([data-theme="classic"]) .modal-content { background: var(--panel) !important; color: var(--ink); border: 1px solid var(--border) !important; box-shadow: var(--shadow) !important; border-radius: var(--radius); }
+        html[data-theme]:not([data-theme="classic"]) .card .label, html[data-theme]:not([data-theme="classic"]) .todo-item small, html[data-theme]:not([data-theme="classic"]) .screen-head p { color: var(--muted) !important; }
+        html[data-theme]:not([data-theme="classic"]) .card .label { font-size: 0.6rem !important; }
+        html[data-theme]:not([data-theme="classic"]) .card .amount { font-size: 0.8rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        html[data-theme]:not([data-theme="classic"]) .card { padding: 10px 4px !important; }
+        html[data-theme]:not([data-theme="classic"]) .summary { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 6px !important; }
+        html[data-theme]:not([data-theme="classic"]) .card.income .amount, html[data-theme]:not([data-theme="classic"]) .amount.income { color: var(--income) !important; }
+        html[data-theme]:not([data-theme="classic"]) .card.expense .amount, html[data-theme]:not([data-theme="classic"]) .amount.expense { color: var(--expense) !important; }
+        html[data-theme]:not([data-theme="classic"]) .card.balance .amount { color: var(--balance) !important; }
+        html[data-theme]:not([data-theme="classic"]) .card.subs .amount { color: var(--subs) !important; }
+        html[data-theme]:not([data-theme="classic"]) .section h2, html[data-theme]:not([data-theme="classic"]) .sub-group h3, html[data-theme]:not([data-theme="classic"]) .screen-head h1, html[data-theme]:not([data-theme="classic"]) #transactionList li strong, html[data-theme]:not([data-theme="classic"]) .info strong, html[data-theme]:not([data-theme="classic"]) .income-item strong, html[data-theme]:not([data-theme="classic"]) .expense-item strong, html[data-theme]:not([data-theme="classic"]) .crypto-item strong, html[data-theme]:not([data-theme="classic"]) .todo-item .txt, html[data-theme]:not([data-theme="classic"]) .welcome-card h1, html[data-theme]:not([data-theme="classic"]) .welcome-card p, html[data-theme]:not([data-theme="classic"]) form label, html[data-theme]:not([data-theme="classic"]) .modal h2 { color: var(--ink) !important; }
+        html[data-theme]:not([data-theme="classic"]) .add-btn, html[data-theme]:not([data-theme="classic"]) form button, html[data-theme]:not([data-theme="classic"]) .welcome-card button { background: var(--accent) !important; color: var(--accent-ink) !important; border: none !important; border-radius: var(--radius-btn); box-shadow: var(--shadow) !important; }
+        html[data-theme]:not([data-theme="classic"]) .btn-small { background: var(--expense) !important; color: var(--accent-ink) !important; border-radius: var(--radius-btn); }
+        html[data-theme]:not([data-theme="classic"]) .btn-edit { background: var(--accent) !important; color: var(--accent-ink) !important; }
+        html[data-theme]:not([data-theme="classic"]) .category-tag { background: var(--chip) !important; color: var(--muted) !important; }
+        html[data-theme]:not([data-theme="classic"]) form input, html[data-theme]:not([data-theme="classic"]) form select, html[data-theme]:not([data-theme="classic"]) .welcome-card select { background: var(--input) !important; color: var(--ink) !important; border: 1px solid var(--border) !important; }
+        html[data-theme]:not([data-theme="classic"]) .close { color: var(--muted); }
+        html[data-theme]:not([data-theme="classic"]) .year-row button, html[data-theme]:not([data-theme="classic"]) .month-grid button { background: var(--chip) !important; color: var(--ink) !important; border: none !important; }
+        html[data-theme]:not([data-theme="classic"]) .month-grid button.current { background: var(--accent) !important; color: var(--accent-ink) !important; }
+        html[data-theme]:not([data-theme="classic"]) .todo-item.done .txt { color: var(--muted) !important; text-decoration: line-through; }
+        html[data-theme]:not([data-theme="classic"]) .todo-item input[type=checkbox] { accent-color: var(--income); }
+        html[data-theme="cyber"] { --bg: #05050d; --overlay: linear-gradient(rgba(5,5,13,0.84),rgba(5,5,13,0.94)), repeating-linear-gradient(0deg, rgba(0,240,255,0.04) 0 1px, transparent 1px 3px); --panel: #0d0d1f; --ink: #e0f7ff; --muted: #7fa8b8; --accent: #00f0ff; --accent-ink: #05050d; --income: #39ff14; --expense: #ff2a6d; --balance: #00f0ff; --subs: #b967ff; --border: rgba(0,240,255,0.35); --shadow: 0 0 14px rgba(0,240,255,0.18); --font: 'Courier New', Consolas, monospace; --radius: 8px; --radius-btn: 4px; --chip: #151530; --input: #05050d; }
+        html[data-theme="gold"] { --bg: #111318; --overlay: rgba(17,19,24,0.86); --panel: #1c1f26; --ink: #f2efe6; --muted: #9a9a9a; --accent: #d4af37; --accent-ink: #111318; --income: #7bd389; --expense: #ff6b6b; --balance: #d4af37; --subs: #c9a0ff; --border: rgba(212,175,55,0.28); --shadow: 0 4px 18px rgba(0,0,0,0.45); --font: Georgia, 'Times New Roman', serif; --radius: 14px; --radius-btn: 10px; --chip: #262a33; --input: #111318; }
+        html[data-theme="pastel"] { --bg: #fdf6f9; --overlay: rgba(255,255,255,0.55); --panel: #ffffff; --ink: #5b4a63; --muted: #9b8aa6; --accent: #f4a6c6; --accent-ink: #5b4a63; --income: #3fae8a; --expense: #e26a80; --balance: #7b95d9; --subs: #9b7fdb; --border: rgba(244,166,198,0.4); --shadow: 0 4px 16px rgba(244,166,198,0.25); --font: -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --radius: 18px; --radius-btn: 14px; --chip: #fbe9f1; --input: #ffffff; }
+        html[data-theme="forest"] { --bg: #1d2b22; --overlay: rgba(29,43,34,0.86); --panel: #263a2e; --ink: #eef5ea; --muted: #a9c2ae; --accent: #7fb77e; --accent-ink: #14201a; --income: #9be38d; --expense: #ff9b7a; --balance: #e8d27a; --subs: #b8a3ff; --border: rgba(127,183,126,0.3); --shadow: 0 4px 16px rgba(0,0,0,0.3); --font: -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --radius: 14px; --radius-btn: 10px; --chip: #32493a; --input: #1d2b22; }
+        html[data-theme="minimal"] { --bg: #ffffff; --overlay: rgba(255,255,255,0); --panel: #ffffff; --ink: #111111; --muted: #888888; --accent: #111111; --accent-ink: #ffffff; --income: #0a8f4f; --expense: #d62828; --balance: #111111; --subs: #555555; --border: #e5e5e5; --shadow: none; --font: -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --radius: 10px; --radius-btn: 8px; --chip: #f2f2f2; --input: #ffffff; }
     </style>
 </head>
 <body>
@@ -227,6 +260,8 @@
                         <option value="fr">Français</option>
                         <option value="it">Italiano</option>
                     </select>
+                    <label id="labelTheme">Theme</label>
+                    <select id="theme"></select>
                     <label id="labelCurrency">Currency</label>
                     <select id="currency"></select>
                     <label id="labelSecret">Your secret code</label>
@@ -308,6 +343,18 @@
         let currentLang = localStorage.getItem('language') || detectLanguage();
         const CURRENCIES = ['USD','EUR','MXN','ARS','CLP','COP','PEN','BRL','GBP','CAD','CHF'];
         let currency = localStorage.getItem('currency') || defaultCurrency(currentLang);
+        // Visual themes: "classic" is the default look; the others are set through data-theme
+        const THEMES = ['classic','cyber','gold','pastel','forest','minimal'];
+        let theme = localStorage.getItem('theme') || 'classic';
+        function applyTheme(name) { document.documentElement.dataset.theme = THEMES.includes(name) ? name : 'classic'; }
+        applyTheme(theme);
+
+        function fillThemeOptions() {
+            const names = {classic: t('themeClassic'), cyber: t('themeCyber'), gold: t('themeGold'), pastel: t('themePastel'), forest: t('themeForest'), minimal: t('themeMinimal')};
+            const sel = document.getElementById('theme');
+            sel.innerHTML = THEMES.map(k => `<option value="${k}">${names[k]}</option>`).join('');
+            sel.value = theme;
+        }
         let secretCode = localStorage.getItem('secretCode') || '';
         // The date being viewed (arrows move it one day at a time). Starts today.
         let currentDate = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
@@ -317,6 +364,7 @@
                 greeting: "Hi {name}! Here is your current balance:",
                 greetingNoName: "Hi! Here is your current balance:",
                 currency: "Currency",
+                theme: "Theme", themeClassic: "Classic", themeCyber: "Cyberpunk", themeGold: "Dark gold", themePastel: "Pastel", themeForest: "Forest", themeMinimal: "Minimal",
                 welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized.", welcomeStart: "Get started",
                 home: "Home", todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
@@ -347,6 +395,7 @@
                 greeting: "Hola {name}! Aquí está tu balance actual:",
                 greetingNoName: "Hola! Aquí está tu balance actual:",
                 currency: "Moneda",
+                theme: "Tema", themeClassic: "Clásico", themeCyber: "Ciberpunk", themeGold: "Oro oscuro", themePastel: "Pastel", themeForest: "Bosque", themeMinimal: "Minimalista",
                 welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas.", welcomeStart: "Comenzar",
                 home: "Inicio", todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
@@ -377,6 +426,7 @@
                 greeting: "Olá {name}! Aqui está o teu saldo atual:",
                 greetingNoName: "Olá! Aqui está o teu saldo atual:",
                 currency: "Moeda",
+                theme: "Tema", themeClassic: "Clássico", themeCyber: "Cyberpunk", themeGold: "Ouro escuro", themePastel: "Pastel", themeForest: "Floresta", themeMinimal: "Minimalista",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
@@ -407,6 +457,7 @@
                 greeting: "Olá {name}! Aqui está seu saldo atual:",
                 greetingNoName: "Olá! Aqui está seu saldo atual:",
                 currency: "Moeda",
+                theme: "Tema", themeClassic: "Clássico", themeCyber: "Cyberpunk", themeGold: "Dourado escuro", themePastel: "Pastel", themeForest: "Floresta", themeMinimal: "Minimalista",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
@@ -437,6 +488,7 @@
                 greeting: "Bonjour {name} ! Voici votre solde actuel :",
                 greetingNoName: "Bonjour ! Voici votre solde actuel :",
                 currency: "Devise",
+                theme: "Thème", themeClassic: "Classique", themeCyber: "Cyberpunk", themeGold: "Or sombre", themePastel: "Pastel", themeForest: "Forêt", themeMinimal: "Minimaliste",
                 welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées.", welcomeStart: "Commencer",
                 home: "Accueil", todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
@@ -467,6 +519,7 @@
                 greeting: "Ciao {name}! Ecco il tuo saldo attuale:",
                 greetingNoName: "Ciao! Ecco il tuo saldo attuale:",
                 currency: "Valuta",
+                theme: "Tema", themeClassic: "Classico", themeCyber: "Cyberpunk", themeGold: "Oro scuro", themePastel: "Pastel", themeForest: "Foresta", themeMinimal: "Minimal",
                 welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate.", welcomeStart: "Inizia",
                 home: "Home", todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
@@ -572,6 +625,8 @@
             document.getElementById('labelNewSecret').textContent = t('newSecret');
             document.getElementById('labelCurrency').textContent = t('currency');
             fillCurrencyOptions();
+            document.getElementById('labelTheme').textContent = t('theme');
+            fillThemeOptions();
             document.getElementById('todoScreenTitle').textContent = t('todos');
             document.getElementById('addTodoBtn').textContent = t('addTodo');
             document.getElementById('labelTodoText').textContent = t('todoTask');
@@ -1023,6 +1078,7 @@
             document.getElementById('secretCode').value = '';
             document.getElementById('newSecretCode').value = '';
             document.getElementById('currency').value = currency;
+            document.getElementById('theme').value = theme;
             settingsModal.classList.add('active');
         });
         document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('active'));
@@ -1033,6 +1089,9 @@
             currentLang = document.getElementById('language').value;
             currency = document.getElementById('currency').value;
             localStorage.setItem('currency', currency);
+            theme = document.getElementById('theme').value;
+            localStorage.setItem('theme', theme);
+            applyTheme(theme);
             const enteredCode = document.getElementById('secretCode').value.trim();
             const newCode = document.getElementById('newSecretCode').value.trim();
 
@@ -1076,7 +1135,7 @@
         // Backup: export/import the data as a JSON file (the secret code is not included)
         document.getElementById('exportBtn').addEventListener('click', () => {
             const now = new Date();
-            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, transactions, cryptos, subscriptions, chargedSubs, todos };
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, theme, transactions, cryptos, subscriptions, chargedSubs, todos };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1107,6 +1166,7 @@
                 todos = Array.isArray(data.todos) ? data.todos : [];
                 saveTodos();
                 if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
+                if (data.theme && THEMES.includes(data.theme)) { theme = data.theme; localStorage.setItem('theme', theme); applyTheme(theme); }
                 if (data.currency && CURRENCIES.includes(data.currency)) { currency = data.currency; localStorage.setItem('currency', currency); }
                 if (data.currentLang && translations[data.currentLang]) { currentLang = data.currentLang; localStorage.setItem('language', currentLang); }
                 saveAll();
