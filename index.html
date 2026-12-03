@@ -404,6 +404,10 @@
                     <input type="date" id="bookingDate">
                     <label id="labelBookingNotes"></label>
                     <input type="text" id="bookingNotes">
+                    <label id="labelBookingFile"></label>
+                    <input type="file" id="bookingFile" accept="application/pdf,.pdf">
+                    <div id="bookingFileInfo" style="margin-top:6px;font-size:0.9rem;"></div>
+                    <button type="button" id="removePdfBtn" style="display:none;width:auto;margin:6px 0 0;padding:6px 12px;background:#e74c3c;font-size:0.85rem;"></button>
                     <button type="submit" id="saveBookingBtn"></button>
                 </form>
             </div>
@@ -456,6 +460,7 @@
                 welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized.", welcomeStart: "Get started",
                 home: "Home", todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
                 tripsTitle: "Trips", newTrip: "+ New trip", editTrip: "Edit trip", tripName: "Trip name", tripStart: "Start date", tripEnd: "End date", noTrips: "No trips yet. Create your first one.", tripSummary: "{p} to prepare · {l} ready · {b} bookings", tripPrepare: "To prepare", tripReady: "Ready", tripBookings: "Tickets and bookings", addPrepare: "+ Add item", addBooking: "+ Add ticket or booking", noPrepare: "Nothing to prepare", noReady: "Nothing ready yet", noBookings: "No tickets or bookings yet", itemText: "What to prepare", newItem: "New item", editItem: "Edit item", bookingTitle: "Title", bookingType: "Type", bookingCode: "Confirmation code", bookingDate: "Date and time", bookingNotes: "Notes", newBooking: "New ticket or booking", editBooking: "Edit ticket or booking", bType_flight: "Flight", bType_train: "Train", bType_hotel: "Hotel", bType_car: "Car rental", bType_tour: "Tour", bType_ticket: "Tickets", bType_other: "Other", deleteTrip: "Delete trip", confirmDeleteTrip: "Delete this trip and everything in it?",
+                bookingFile: "Attach PDF", viewPdf: "View PDF", removePdf: "Remove PDF", pdfTooBig: "The PDF is larger than 10 MB", pdfError: "Could not open the PDF",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -488,6 +493,7 @@
                 welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas.", welcomeStart: "Comenzar",
                 home: "Inicio", todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
                 tripsTitle: "Viajes", newTrip: "+ Nuevo viaje", editTrip: "Editar viaje", tripName: "Nombre del viaje", tripStart: "Fecha de inicio", tripEnd: "Fecha de fin", noTrips: "Aún no hay viajes. Crea el primero.", tripSummary: "{p} por preparar · {l} listos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Listo", tripBookings: "Pasajes y reservas", addPrepare: "+ Agregar", addBooking: "+ Agregar pasaje o reserva", noPrepare: "Nada pendiente por preparar", noReady: "Todavía nada listo", noBookings: "Sin pasajes ni reservas", itemText: "Qué preparar", newItem: "Nuevo elemento", editItem: "Editar elemento", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código de reserva", bookingDate: "Fecha y hora", bookingNotes: "Notas", newBooking: "Nuevo pasaje o reserva", editBooking: "Editar pasaje o reserva", bType_flight: "Vuelo", bType_train: "Tren", bType_hotel: "Hotel", bType_car: "Auto de alquiler", bType_tour: "Tour", bType_ticket: "Entradas", bType_other: "Otro", deleteTrip: "Eliminar viaje", confirmDeleteTrip: "¿Eliminar este viaje y todo lo que contiene?",
+                bookingFile: "Adjuntar PDF", viewPdf: "Ver PDF", removePdf: "Quitar PDF", pdfTooBig: "El PDF supera los 10 MB", pdfError: "No se pudo abrir el PDF",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -520,6 +526,7 @@
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
                 tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} por preparar · {l} prontos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Pronto", tripBookings: "Bilhetes e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar bilhete ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem bilhetes nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Novo bilhete ou reserva", editBooking: "Editar bilhete ou reserva", bType_flight: "Voo", bType_train: "Comboio", bType_hotel: "Hotel", bType_car: "Aluguer de carro", bType_tour: "Visita guiada", bType_ticket: "Bilhetes", bType_other: "Outro", deleteTrip: "Eliminar viagem", confirmDeleteTrip: "Eliminar esta viagem e tudo o que contém?",
+                bookingFile: "Anexar PDF", viewPdf: "Ver PDF", removePdf: "Remover PDF", pdfTooBig: "O PDF tem mais de 10 MB", pdfError: "Não foi possível abrir o PDF",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -552,6 +559,7 @@
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
                 tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} para preparar · {l} prontos · {b} reservas", tripPrepare: "Para preparar", tripReady: "Pronto", tripBookings: "Passagens e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar passagem ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem passagens nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Nova passagem ou reserva", editBooking: "Editar passagem ou reserva", bType_flight: "Voo", bType_train: "Trem", bType_hotel: "Hotel", bType_car: "Aluguel de carro", bType_tour: "Passeio", bType_ticket: "Ingressos", bType_other: "Outro", deleteTrip: "Excluir viagem", confirmDeleteTrip: "Excluir esta viagem e tudo o que ela contém?",
+                bookingFile: "Anexar PDF", viewPdf: "Ver PDF", removePdf: "Remover PDF", pdfTooBig: "O PDF tem mais de 10 MB", pdfError: "Não foi possível abrir o PDF",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -584,6 +592,7 @@
                 welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées.", welcomeStart: "Commencer",
                 home: "Accueil", todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
                 tripsTitle: "Voyages", newTrip: "+ Nouveau voyage", editTrip: "Modifier le voyage", tripName: "Nom du voyage", tripStart: "Date de début", tripEnd: "Date de fin", noTrips: "Aucun voyage pour l'instant. Créez le premier.", tripSummary: "{p} à préparer · {l} prêts · {b} réservations", tripPrepare: "À préparer", tripReady: "Prêt", tripBookings: "Billets et réservations", addPrepare: "+ Ajouter", addBooking: "+ Ajouter un billet ou une réservation", noPrepare: "Rien à préparer", noReady: "Rien de prêt pour l'instant", noBookings: "Aucun billet ni réservation", itemText: "Quoi préparer", newItem: "Nouvel élément", editItem: "Modifier l'élément", bookingTitle: "Titre", bookingType: "Type", bookingCode: "Code de réservation", bookingDate: "Date et heure", bookingNotes: "Notes", newBooking: "Nouveau billet ou réservation", editBooking: "Modifier le billet ou la réservation", bType_flight: "Vol", bType_train: "Train", bType_hotel: "Hôtel", bType_car: "Location de voiture", bType_tour: "Visite guidée", bType_ticket: "Billets", bType_other: "Autre", deleteTrip: "Supprimer le voyage", confirmDeleteTrip: "Supprimer ce voyage et tout son contenu ?",
+                bookingFile: "Joindre un PDF", viewPdf: "Voir le PDF", removePdf: "Retirer le PDF", pdfTooBig: "Le PDF dépasse 10 Mo", pdfError: "Impossible d'ouvrir le PDF",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -616,6 +625,7 @@
                 welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate.", welcomeStart: "Inizia",
                 home: "Home", todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
                 tripsTitle: "Viaggi", newTrip: "+ Nuovo viaggio", editTrip: "Modifica viaggio", tripName: "Nome del viaggio", tripStart: "Data di inizio", tripEnd: "Data di fine", noTrips: "Nessun viaggio ancora. Creane uno.", tripSummary: "{p} da preparare · {l} pronti · {b} prenotazioni", tripPrepare: "Da preparare", tripReady: "Pronto", tripBookings: "Biglietti e prenotazioni", addPrepare: "+ Aggiungi", addBooking: "+ Aggiungi biglietto o prenotazione", noPrepare: "Niente da preparare", noReady: "Ancora niente di pronto", noBookings: "Nessun biglietto o prenotazione", itemText: "Cosa preparare", newItem: "Nuovo elemento", editItem: "Modifica elemento", bookingTitle: "Titolo", bookingType: "Tipo", bookingCode: "Codice di prenotazione", bookingDate: "Data e ora", bookingNotes: "Note", newBooking: "Nuovo biglietto o prenotazione", editBooking: "Modifica biglietto o prenotazione", bType_flight: "Volo", bType_train: "Treno", bType_hotel: "Hotel", bType_car: "Noleggio auto", bType_tour: "Tour", bType_ticket: "Biglietti", bType_other: "Altro", deleteTrip: "Elimina viaggio", confirmDeleteTrip: "Eliminare questo viaggio e tutto il suo contenuto?",
+                bookingFile: "Allega PDF", viewPdf: "Visualizza PDF", removePdf: "Rimuovi PDF", pdfTooBig: "Il PDF supera i 10 MB", pdfError: "Impossibile aprire il PDF",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -744,6 +754,8 @@
             document.getElementById('labelBookingDate').textContent = t('bookingDate');
             document.getElementById('labelBookingNotes').textContent = t('bookingNotes');
             document.getElementById('saveBookingBtn').textContent = t('save');
+            document.getElementById('labelBookingFile').textContent = t('bookingFile');
+            document.getElementById('removePdfBtn').textContent = t('removePdf');
             document.getElementById('exportBtn').textContent = t('exportData');
             document.getElementById('importBtn').textContent = t('importData');
             document.getElementById('subModalTitle').textContent = t('newSub');
@@ -1245,9 +1257,21 @@
         document.getElementById('closeCrypto').addEventListener('click', () => cryptoModal.classList.remove('active'));
 
         // Backup: export/import the data as a JSON file (the secret code is not included)
-        document.getElementById('exportBtn').addEventListener('click', () => {
+        // Read a stored file as a data URL so it can travel inside the backup
+        const blobToDataUrl = blob => new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = () => reject(r.error);
+            r.readAsDataURL(blob);
+        });
+        document.getElementById('exportBtn').addEventListener('click', async () => {
             const now = new Date();
-            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, theme, transactions, cryptos, subscriptions, chargedSubs, todos, trips, currentTripId };
+            const bookingFiles = {};
+            for (const tr of trips) for (const b of tr.bookings) {
+                if (!b.pdfName) continue;
+                try { const blob = await getFile(b.id); if (blob) bookingFiles[b.id] = await blobToDataUrl(blob); } catch (err) {}
+            }
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, theme, transactions, cryptos, subscriptions, chargedSubs, todos, trips, currentTripId, bookingFiles };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1280,6 +1304,11 @@
                 trips = Array.isArray(data.trips) ? data.trips : [];
                 currentTripId = typeof data.currentTripId === 'string' || typeof data.currentTripId === 'number' ? data.currentTripId : '';
                 saveTrips();
+                if (data.bookingFiles && typeof data.bookingFiles === 'object') {
+                    Object.entries(data.bookingFiles).forEach(([id, url]) => {
+                        fetch(url).then(r => r.blob()).then(blob => putFile(id, blob)).catch(() => {});
+                    });
+                }
                 if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
                 if (data.theme && THEMES.includes(data.theme)) { theme = data.theme; localStorage.setItem('theme', theme); applyTheme(theme); }
                 if (data.currency && CURRENCIES.includes(data.currency)) { currency = data.currency; localStorage.setItem('currency', currency); }
@@ -1429,6 +1458,27 @@
         const tripItemModal = document.getElementById('tripItemModal');
         const bookingModal = document.getElementById('bookingModal');
 
+        // PDF attachments for bookings live in IndexedDB (localStorage is too small for files)
+        const FILES_DB = new Promise((resolve, reject) => {
+            const req = indexedDB.open('miscuentas', 1);
+            req.onupgradeneeded = () => req.result.createObjectStore('files');
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+        async function fileTx(mode, fn) {
+            const db = await FILES_DB;
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('files', mode);
+                const req = fn(tx.objectStore('files'));
+                tx.oncomplete = () => resolve(req ? req.result : undefined);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+        const putFile = (key, blob) => fileTx('readwrite', s => s.put(blob, String(key)));
+        const getFile = key => fileTx('readonly', s => s.get(String(key)));
+        const delFile = key => fileTx('readwrite', s => s.delete(String(key)));
+        let bookingRemovePdf = false;
+
         function saveTrips() {
             localStorage.setItem('trips', JSON.stringify(trips));
             localStorage.setItem('currentTripId', currentTripId);
@@ -1473,6 +1523,7 @@
                 return `
                 <div class="todo-item booking">
                     <div class="txt"><strong>${t('bType_' + b.type)}</strong>: ${esc(b.title)}${details ? `<br><small>${details}</small>` : ''}</div>
+                    ${b.pdfName ? `<button class="btn-small btn-edit" onclick="openBookingPdf('${b.id}')">${t('viewPdf')}</button>` : ''}
                     <button class="btn-small btn-edit" onclick="editBooking('${b.id}')">${t('edit')}</button>
                     <button class="btn-small" onclick="deleteBooking('${b.id}')">X</button>
                 </div>`;
@@ -1543,10 +1594,12 @@
             tripFormModal.classList.remove('active');
             renderTrips();
         });
-        document.getElementById('deleteTripBtn').addEventListener('click', () => {
+        document.getElementById('deleteTripBtn').addEventListener('click', async () => {
             const id = document.getElementById('tripEditId').value;
-            if (!trips.some(x => x.id == id)) return;
+            const gone = trips.find(x => x.id == id);
+            if (!gone) return;
             if (!confirm(t('confirmDeleteTrip'))) return;
+            for (const b of gone.bookings) { try { await delFile(b.id); } catch (err) {} }
             trips = trips.filter(x => x.id != id);
             if (currentTripId == id) currentTripId = trips.length ? trips[0].id : '';
             saveTrips();
@@ -1606,6 +1659,20 @@
 
         // Tickets, hotels, reservations
         document.getElementById('closeBooking').addEventListener('click', () => bookingModal.classList.remove('active'));
+        function setPdfInfo(name) {
+            document.getElementById('bookingFileInfo').textContent = name ? `📄 ${name}` : '';
+            document.getElementById('removePdfBtn').style.display = name ? '' : 'none';
+        }
+        document.getElementById('removePdfBtn').addEventListener('click', () => {
+            bookingRemovePdf = true;
+            document.getElementById('bookingFile').value = '';
+            setPdfInfo('');
+        });
+        document.getElementById('bookingFile').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (f) { bookingRemovePdf = false; setPdfInfo(f.name); }
+        });
+
         window.openBooking = function() {
             document.getElementById('bookingEditId').value = '';
             document.getElementById('bookingType').value = 'flight';
@@ -1613,6 +1680,9 @@
             document.getElementById('bookingCode').value = '';
             document.getElementById('bookingDate').value = '';
             document.getElementById('bookingNotes').value = '';
+            document.getElementById('bookingFile').value = '';
+            bookingRemovePdf = false;
+            setPdfInfo('');
             document.getElementById('bookingTitleHead').textContent = t('newBooking');
             setBack(bookingModal, null);
             bookingModal.classList.add('active');
@@ -1626,17 +1696,30 @@
             document.getElementById('bookingCode').value = b.code || '';
             document.getElementById('bookingDate').value = b.date || '';
             document.getElementById('bookingNotes').value = b.notes || '';
+            document.getElementById('bookingFile').value = '';
+            bookingRemovePdf = false;
+            setPdfInfo(b.pdfName || '');
             document.getElementById('bookingTitleHead').textContent = t('editBooking');
             setBack(bookingModal, null);
             bookingModal.classList.add('active');
         };
-        window.deleteBooking = function(id) {
+        window.openBookingPdf = async function(id) {
+            try {
+                const blob = await getFile(id);
+                if (!blob) { alert(t('pdfError')); return; }
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank');
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch (err) { alert(t('pdfError')); }
+        };
+        window.deleteBooking = async function(id) {
             const tr = currentTrip();
             if (!tr) return;
             tr.bookings = tr.bookings.filter(x => x.id != id);
             saveTrips(); renderTrips();
+            try { await delFile(id); } catch (err) {}
         };
-        document.getElementById('bookingForm').addEventListener('submit', e => {
+        document.getElementById('bookingForm').addEventListener('submit', async e => {
             e.preventDefault();
             const tr = currentTrip();
             if (!tr) return;
@@ -1649,12 +1732,16 @@
                 notes: document.getElementById('bookingNotes').value.trim()
             };
             if (!data.title) return;
-            if (editId) {
-                const b = tr.bookings.find(x => x.id == editId);
-                if (b) Object.assign(b, data);
-            } else {
-                tr.bookings.push({ id: Date.now(), ...data });
-            }
+            const file = document.getElementById('bookingFile').files[0];
+            if (file && file.size > 10 * 1024 * 1024) { alert(t('pdfTooBig')); return; }
+
+            let b = editId ? tr.bookings.find(x => x.id == editId) : null;
+            if (b) Object.assign(b, data);
+            else { b = { id: Date.now(), ...data }; tr.bookings.push(b); }
+            try {
+                if (file) { await putFile(b.id, file); b.pdfName = file.name; }
+                else if (bookingRemovePdf && b.pdfName) { await delFile(b.id); delete b.pdfName; }
+            } catch (err) { alert(t('pdfError')); }
             saveTrips();
             bookingModal.classList.remove('active');
             renderTrips();
