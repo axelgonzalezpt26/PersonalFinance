@@ -90,6 +90,16 @@
         .todo-item .txt { flex: 1; word-break: break-word; }
         .todo-item small { color: #7f8c8d; }
         .todo-item.done .txt { text-decoration: line-through; color: #999; }
+        .trip-actions { display: flex; gap: 10px; }
+        .empty-note { color: #444; font-weight: 500; text-shadow: 0 0 6px rgba(255,255,255,0.8); }
+        .trip-actions .add-btn { margin-bottom: 12px; flex: 1; }
+        #tripSelect { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; margin-bottom: 16px; background: #fff; }
+        .trip-info { padding: 14px; margin-bottom: 18px; text-align: left; }
+        .trip-info strong { font-size: 1.05rem; }
+        .trip-info small { color: #7f8c8d; }
+        #tripContent .section h2 { font-size: 1.1rem; }
+        .todo-item.booking { align-items: flex-start; }
+        .todo-item.booking .txt { font-size: 0.95rem; }
         .welcome { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(20,30,45,0.8); align-items: center; justify-content: center; padding: 24px; }
         .welcome.active { display: flex; }
         .welcome-card { background: #fff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
@@ -126,6 +136,9 @@
         html[data-theme]:not([data-theme="classic"]) .month-grid button.current { background: var(--accent) !important; color: var(--accent-ink) !important; }
         html[data-theme]:not([data-theme="classic"]) .todo-item.done .txt { color: var(--muted) !important; text-decoration: line-through; }
         html[data-theme]:not([data-theme="classic"]) .todo-item input[type=checkbox] { accent-color: var(--income); }
+        html[data-theme]:not([data-theme="classic"]) #tripSelect { background: var(--input); color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius-btn); }
+        html[data-theme]:not([data-theme="classic"]) .trip-info small { color: var(--muted); }
+        html[data-theme]:not([data-theme="classic"]) .empty-note { color: var(--muted); text-shadow: none; }
         html[data-theme="cyber"] { --bg: #05050d; --overlay: linear-gradient(rgba(5,5,13,0.84),rgba(5,5,13,0.94)), repeating-linear-gradient(0deg, rgba(0,240,255,0.04) 0 1px, transparent 1px 3px); --panel: #0d0d1f; --ink: #e0f7ff; --muted: #7fa8b8; --accent: #00f0ff; --accent-ink: #05050d; --income: #39ff14; --expense: #ff2a6d; --balance: #00f0ff; --subs: #b967ff; --border: rgba(0,240,255,0.35); --shadow: 0 0 14px rgba(0,240,255,0.18); --font: 'Courier New', Consolas, monospace; --radius: 8px; --radius-btn: 4px; --chip: #151530; --input: #05050d; }
         html[data-theme="gold"] { --bg: #111318; --overlay: rgba(17,19,24,0.86); --panel: #1c1f26; --ink: #f2efe6; --muted: #9a9a9a; --accent: #d4af37; --accent-ink: #111318; --income: #7bd389; --expense: #ff6b6b; --balance: #d4af37; --subs: #c9a0ff; --border: rgba(212,175,55,0.28); --shadow: 0 4px 18px rgba(0,0,0,0.45); --font: Georgia, 'Times New Roman', serif; --radius: 14px; --radius-btn: 10px; --chip: #262a33; --input: #111318; }
         html[data-theme="pastel"] { --bg: #fdf6f9; --overlay: rgba(255,255,255,0.55); --panel: #ffffff; --ink: #5b4a63; --muted: #9b8aa6; --accent: #f4a6c6; --accent-ink: #5b4a63; --income: #3fae8a; --expense: #e26a80; --balance: #7b95d9; --subs: #9b7fdb; --border: rgba(244,166,198,0.4); --shadow: 0 4px 16px rgba(244,166,198,0.25); --font: -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --radius: 18px; --radius-btn: 14px; --chip: #fbe9f1; --input: #ffffff; }
@@ -167,6 +180,18 @@
             <div class="screen-head"><h1 id="todoScreenTitle"></h1><p id="todoCount"></p></div>
             <button class="add-btn" id="addTodoBtn">+ Add</button>
             <div id="todoList"></div>
+        </section>
+
+        <!-- Pantalla Viajes -->
+        <section id="screenTrips" class="screen">
+            <div class="screen-head"><h1 id="tripScreenTitle"></h1><p id="tripSummary"></p></div>
+            <div class="trip-actions">
+                <button class="add-btn" id="newTripBtn"></button>
+                <button class="add-btn" id="editTripBtn"></button>
+            </div>
+            <select id="tripSelect"></select>
+            <div id="tripEmpty"></div>
+            <div id="tripContent"></div>
         </section>
 
         <!-- Modal transacciones -->
@@ -327,6 +352,63 @@
             </div>
         </div>
 
+    <!-- Modal viaje (nombre y fechas) -->
+        <div id="tripFormModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeTripForm">&times;</span>
+                <h2 id="tripFormTitle"></h2>
+                <form id="tripForm">
+                    <input type="hidden" id="tripEditId">
+                    <label id="labelTripName"></label>
+                    <input type="text" id="tripName" required>
+                    <label id="labelTripStart"></label>
+                    <input type="date" id="tripStart">
+                    <label id="labelTripEnd"></label>
+                    <input type="date" id="tripEnd">
+                    <button type="submit" id="saveTripBtn"></button>
+                </form>
+                <button type="button" class="btn-small" id="deleteTripBtn" style="display:none;width:100%;margin:12px 0 0;padding:12px;font-size:0.95rem;"></button>
+            </div>
+        </div>
+
+    <!-- Modal elemento de preparación del viaje -->
+        <div id="tripItemModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeTripItem">&times;</span>
+                <h2 id="tripItemTitle"></h2>
+                <form id="tripItemForm">
+                    <input type="hidden" id="tripItemEditId">
+                    <label id="labelTripItemText"></label>
+                    <input type="text" id="tripItemText" required>
+                    <label id="labelTripItemDate"></label>
+                    <input type="date" id="tripItemDate">
+                    <button type="submit" id="saveTripItemBtn"></button>
+                </form>
+            </div>
+        </div>
+
+    <!-- Modal pasaje o reserva -->
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeBooking">&times;</span>
+                <h2 id="bookingTitleHead"></h2>
+                <form id="bookingForm">
+                    <input type="hidden" id="bookingEditId">
+                    <label id="labelBookingType"></label>
+                    <select id="bookingType"></select>
+                    <label id="labelBookingTitle"></label>
+                    <input type="text" id="bookingTitle" required>
+                    <label id="labelBookingCode"></label>
+                    <input type="text" id="bookingCode">
+                    <label id="labelBookingDate"></label>
+                    <input type="date" id="bookingDate">
+                    <label id="labelBookingNotes"></label>
+                    <input type="text" id="bookingNotes">
+                    <button type="submit" id="saveBookingBtn"></button>
+                </form>
+            </div>
+        </div>
+
     <!-- Welcome screen (first time only) -->
     <div id="welcome" class="welcome">
         <div class="welcome-card">
@@ -343,6 +425,8 @@
         let subscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
         let chargedSubs = JSON.parse(localStorage.getItem('chargedSubs')) || [];
         let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let trips = JSON.parse(localStorage.getItem('trips')) || [];
+        let currentTripId = localStorage.getItem('currentTripId') || '';
         let userName = localStorage.getItem('userName') || '';
         let currentLang = localStorage.getItem('language') || detectLanguage();
         const CURRENCIES = ['USD','EUR','MXN','ARS','CLP','COP','PEN','BRL','GBP','CAD','CHF'];
@@ -371,6 +455,7 @@
                 theme: "Theme", themeClassic: "Classic", themeCyber: "Cyberpunk", themeGold: "Dark gold", themePastel: "Pastel", themeForest: "Forest", themeMinimal: "Minimal",
                 welcomeTitle: "Welcome to Mis Cuentas!", welcomeText: "From now on you'll have your finances better organized.", welcomeStart: "Get started",
                 home: "Home", todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
+                tripsTitle: "Trips", newTrip: "+ New trip", editTrip: "Edit trip", tripName: "Trip name", tripStart: "Start date", tripEnd: "End date", noTrips: "No trips yet. Create your first one.", tripSummary: "{p} to prepare · {l} ready · {b} bookings", tripPrepare: "To prepare", tripReady: "Ready", tripBookings: "Tickets and bookings", addPrepare: "+ Add item", addBooking: "+ Add ticket or booking", noPrepare: "Nothing to prepare", noReady: "Nothing ready yet", noBookings: "No tickets or bookings yet", itemText: "What to prepare", newItem: "New item", editItem: "Edit item", bookingTitle: "Title", bookingType: "Type", bookingCode: "Confirmation code", bookingDate: "Date and time", bookingNotes: "Notes", newBooking: "New ticket or booking", editBooking: "Edit ticket or booking", bType_flight: "Flight", bType_train: "Train", bType_hotel: "Hotel", bType_car: "Car rental", bType_tour: "Tour", bType_ticket: "Tickets", bType_other: "Other", deleteTrip: "Delete trip", confirmDeleteTrip: "Delete this trip and everything in it?",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
                 subDebited: "Subscription ({name}) debited",
@@ -402,6 +487,7 @@
                 theme: "Tema", themeClassic: "Clásico", themeCyber: "Ciberpunk", themeGold: "Oro oscuro", themePastel: "Pastel", themeForest: "Bosque", themeMinimal: "Minimalista",
                 welcomeTitle: "¡Bienvenido a Mis Cuentas!", welcomeText: "A partir de ahora tendrás tus finanzas más organizadas.", welcomeStart: "Comenzar",
                 home: "Inicio", todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
+                tripsTitle: "Viajes", newTrip: "+ Nuevo viaje", editTrip: "Editar viaje", tripName: "Nombre del viaje", tripStart: "Fecha de inicio", tripEnd: "Fecha de fin", noTrips: "Aún no hay viajes. Crea el primero.", tripSummary: "{p} por preparar · {l} listos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Listo", tripBookings: "Pasajes y reservas", addPrepare: "+ Agregar", addBooking: "+ Agregar pasaje o reserva", noPrepare: "Nada pendiente por preparar", noReady: "Todavía nada listo", noBookings: "Sin pasajes ni reservas", itemText: "Qué preparar", newItem: "Nuevo elemento", editItem: "Editar elemento", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código de reserva", bookingDate: "Fecha y hora", bookingNotes: "Notas", newBooking: "Nuevo pasaje o reserva", editBooking: "Editar pasaje o reserva", bType_flight: "Vuelo", bType_train: "Tren", bType_hotel: "Hotel", bType_car: "Auto de alquiler", bType_tour: "Tour", bType_ticket: "Entradas", bType_other: "Otro", deleteTrip: "Eliminar viaje", confirmDeleteTrip: "¿Eliminar este viaje y todo lo que contiene?",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
                 subDebited: "Suscripción ({name}) debitada",
@@ -433,6 +519,7 @@
                 theme: "Tema", themeClassic: "Clássico", themeCyber: "Cyberpunk", themeGold: "Ouro escuro", themePastel: "Pastel", themeForest: "Floresta", themeMinimal: "Minimalista",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora terás as tuas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
+                tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} por preparar · {l} prontos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Pronto", tripBookings: "Bilhetes e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar bilhete ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem bilhetes nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Novo bilhete ou reserva", editBooking: "Editar bilhete ou reserva", bType_flight: "Voo", bType_train: "Comboio", bType_hotel: "Hotel", bType_car: "Aluguer de carro", bType_tour: "Visita guiada", bType_ticket: "Bilhetes", bType_other: "Outro", deleteTrip: "Eliminar viagem", confirmDeleteTrip: "Eliminar esta viagem e tudo o que contém?",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -464,6 +551,7 @@
                 theme: "Tema", themeClassic: "Clássico", themeCyber: "Cyberpunk", themeGold: "Dourado escuro", themePastel: "Pastel", themeForest: "Floresta", themeMinimal: "Minimalista",
                 welcomeTitle: "Bem-vindo ao Mis Cuentas!", welcomeText: "A partir de agora você terá suas finanças mais organizadas.", welcomeStart: "Começar",
                 home: "Início", todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
+                tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} para preparar · {l} prontos · {b} reservas", tripPrepare: "Para preparar", tripReady: "Pronto", tripBookings: "Passagens e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar passagem ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem passagens nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Nova passagem ou reserva", editBooking: "Editar passagem ou reserva", bType_flight: "Voo", bType_train: "Trem", bType_hotel: "Hotel", bType_car: "Aluguel de carro", bType_tour: "Passeio", bType_ticket: "Ingressos", bType_other: "Outro", deleteTrip: "Excluir viagem", confirmDeleteTrip: "Excluir esta viagem e tudo o que ela contém?",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
                 subDebited: "Assinatura ({name}) debitada",
@@ -495,6 +583,7 @@
                 theme: "Thème", themeClassic: "Classique", themeCyber: "Cyberpunk", themeGold: "Or sombre", themePastel: "Pastel", themeForest: "Forêt", themeMinimal: "Minimaliste",
                 welcomeTitle: "Bienvenue sur Mis Cuentas !", welcomeText: "Désormais, vos finances seront mieux organisées.", welcomeStart: "Commencer",
                 home: "Accueil", todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
+                tripsTitle: "Voyages", newTrip: "+ Nouveau voyage", editTrip: "Modifier le voyage", tripName: "Nom du voyage", tripStart: "Date de début", tripEnd: "Date de fin", noTrips: "Aucun voyage pour l'instant. Créez le premier.", tripSummary: "{p} à préparer · {l} prêts · {b} réservations", tripPrepare: "À préparer", tripReady: "Prêt", tripBookings: "Billets et réservations", addPrepare: "+ Ajouter", addBooking: "+ Ajouter un billet ou une réservation", noPrepare: "Rien à préparer", noReady: "Rien de prêt pour l'instant", noBookings: "Aucun billet ni réservation", itemText: "Quoi préparer", newItem: "Nouvel élément", editItem: "Modifier l'élément", bookingTitle: "Titre", bookingType: "Type", bookingCode: "Code de réservation", bookingDate: "Date et heure", bookingNotes: "Notes", newBooking: "Nouveau billet ou réservation", editBooking: "Modifier le billet ou la réservation", bType_flight: "Vol", bType_train: "Train", bType_hotel: "Hôtel", bType_car: "Location de voiture", bType_tour: "Visite guidée", bType_ticket: "Billets", bType_other: "Autre", deleteTrip: "Supprimer le voyage", confirmDeleteTrip: "Supprimer ce voyage et tout son contenu ?",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
                 subDebited: "Abonnement ({name}) débité",
@@ -526,6 +615,7 @@
                 theme: "Tema", themeClassic: "Classico", themeCyber: "Cyberpunk", themeGold: "Oro scuro", themePastel: "Pastel", themeForest: "Foresta", themeMinimal: "Minimal",
                 welcomeTitle: "Benvenuto in Mis Cuentas!", welcomeText: "D'ora in poi avrai le tue finanze più organizzate.", welcomeStart: "Inizia",
                 home: "Home", todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
+                tripsTitle: "Viaggi", newTrip: "+ Nuovo viaggio", editTrip: "Modifica viaggio", tripName: "Nome del viaggio", tripStart: "Data di inizio", tripEnd: "Data di fine", noTrips: "Nessun viaggio ancora. Creane uno.", tripSummary: "{p} da preparare · {l} pronti · {b} prenotazioni", tripPrepare: "Da preparare", tripReady: "Pronto", tripBookings: "Biglietti e prenotazioni", addPrepare: "+ Aggiungi", addBooking: "+ Aggiungi biglietto o prenotazione", noPrepare: "Niente da preparare", noReady: "Ancora niente di pronto", noBookings: "Nessun biglietto o prenotazione", itemText: "Cosa preparare", newItem: "Nuovo elemento", editItem: "Modifica elemento", bookingTitle: "Titolo", bookingType: "Tipo", bookingCode: "Codice di prenotazione", bookingDate: "Data e ora", bookingNotes: "Note", newBooking: "Nuovo biglietto o prenotazione", editBooking: "Modifica biglietto o prenotazione", bType_flight: "Volo", bType_train: "Treno", bType_hotel: "Hotel", bType_car: "Noleggio auto", bType_tour: "Tour", bType_ticket: "Biglietti", bType_other: "Altro", deleteTrip: "Elimina viaggio", confirmDeleteTrip: "Eliminare questo viaggio e tutto il suo contenuto?",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
                 subDebited: "Abbonamento ({name}) addebitato",
@@ -636,6 +726,24 @@
             document.getElementById('labelTodoText').textContent = t('todoTask');
             document.getElementById('labelTodoDate').textContent = t('todoDateLabel');
             document.getElementById('saveTodoBtn').textContent = t('save');
+            document.getElementById('tripScreenTitle').textContent = t('tripsTitle');
+            document.getElementById('newTripBtn').textContent = t('newTrip');
+            document.getElementById('editTripBtn').textContent = t('editTrip');
+            document.getElementById('labelTripName').textContent = t('tripName');
+            document.getElementById('labelTripStart').textContent = t('tripStart');
+            document.getElementById('labelTripEnd').textContent = t('tripEnd');
+            document.getElementById('saveTripBtn').textContent = t('save');
+            document.getElementById('deleteTripBtn').textContent = t('deleteTrip');
+            document.getElementById('labelTripItemText').textContent = t('itemText');
+            document.getElementById('labelTripItemDate').textContent = t('todoDateLabel');
+            document.getElementById('saveTripItemBtn').textContent = t('save');
+            document.getElementById('labelBookingType').textContent = t('bookingType');
+            document.getElementById('bookingType').innerHTML = ['flight','train','hotel','car','tour','ticket','other'].map(k => `<option value="${k}">${t('bType_' + k)}</option>`).join('');
+            document.getElementById('labelBookingTitle').textContent = t('bookingTitle');
+            document.getElementById('labelBookingCode').textContent = t('bookingCode');
+            document.getElementById('labelBookingDate').textContent = t('bookingDate');
+            document.getElementById('labelBookingNotes').textContent = t('bookingNotes');
+            document.getElementById('saveBookingBtn').textContent = t('save');
             document.getElementById('exportBtn').textContent = t('exportData');
             document.getElementById('importBtn').textContent = t('importData');
             document.getElementById('subModalTitle').textContent = t('newSub');
@@ -1139,7 +1247,7 @@
         // Backup: export/import the data as a JSON file (the secret code is not included)
         document.getElementById('exportBtn').addEventListener('click', () => {
             const now = new Date();
-            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, theme, transactions, cryptos, subscriptions, chargedSubs, todos };
+            const data = { version: 1, exportedAt: now.toISOString(), userName, currentLang, currency, theme, transactions, cryptos, subscriptions, chargedSubs, todos, trips, currentTripId };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1169,6 +1277,9 @@
                 chargedSubs = Array.isArray(data.chargedSubs) ? data.chargedSubs : [];
                 todos = Array.isArray(data.todos) ? data.todos : [];
                 saveTodos();
+                trips = Array.isArray(data.trips) ? data.trips : [];
+                currentTripId = typeof data.currentTripId === 'string' || typeof data.currentTripId === 'number' ? data.currentTripId : '';
+                saveTrips();
                 if (typeof data.userName === 'string') { userName = data.userName; localStorage.setItem('userName', userName); }
                 if (data.theme && THEMES.includes(data.theme)) { theme = data.theme; localStorage.setItem('theme', theme); applyTheme(theme); }
                 if (data.currency && CURRENCIES.includes(data.currency)) { currency = data.currency; localStorage.setItem('currency', currency); }
@@ -1255,14 +1366,16 @@
             todoFormModal.classList.add('active');
         };
 
-        // Switch between the Home and To-dos screens
+        // Screens in swipe order: Home <-> To-dos <-> Trips
+        const SCREEN_ORDER = ['screenHome', 'screenTodos', 'screenTrips'];
         function showScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
             if (id === 'screenTodos') renderTodoList();
+            if (id === 'screenTrips') renderTrips();
             window.scrollTo(0, 0);
         }
 
-        // Swipe left (Home -> To-dos) and swipe right (To-dos -> Home).
+        // Swipe left moves to the next screen, swipe right to the previous one.
         // Swipes starting at the very edge are left to the phone's back gesture.
         let swipeX = null, swipeY = null;
         document.addEventListener('touchstart', e => {
@@ -1277,9 +1390,9 @@
             swipeX = null;
             if (document.querySelector('.modal.active, .welcome.active')) return;
             if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-            const current = document.querySelector('.screen.active').id;
-            if (dx < 0 && current === 'screenHome') showScreen('screenTodos');
-            else if (dx > 0 && current === 'screenTodos') showScreen('screenHome');
+            const pos = SCREEN_ORDER.indexOf(document.querySelector('.screen.active').id);
+            if (dx < 0 && pos < SCREEN_ORDER.length - 1) showScreen(SCREEN_ORDER[pos + 1]);
+            else if (dx > 0 && pos > 0) showScreen(SCREEN_ORDER[pos - 1]);
         }, { passive: true });
 
         document.getElementById('closeTodoForm').addEventListener('click', () => todoFormModal.classList.remove('active'));
@@ -1307,6 +1420,244 @@
             setBack(todoFormModal, null);
             todoFormModal.classList.remove('active');
             renderTodoList(); renderTodoCount();
+        });
+
+        // ---- Viajes (trip planning) ----
+        // Each trip: { id, name, startDate, endDate, items: [{id,text,date,done}], bookings: [{id,type,title,code,date,notes}] }
+        // items not done = "por preparar"; items done = "listo"
+        const tripFormModal = document.getElementById('tripFormModal');
+        const tripItemModal = document.getElementById('tripItemModal');
+        const bookingModal = document.getElementById('bookingModal');
+
+        function saveTrips() {
+            localStorage.setItem('trips', JSON.stringify(trips));
+            localStorage.setItem('currentTripId', currentTripId);
+        }
+        function currentTrip() { return trips.find(x => x.id == currentTripId) || null; }
+        const byDate = (a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31');
+
+        function renderTrips() {
+            const sel = document.getElementById('tripSelect');
+            const content = document.getElementById('tripContent');
+            const empty = document.getElementById('tripEmpty');
+            if (!currentTrip()) currentTripId = trips.length ? trips[0].id : '';
+            sel.innerHTML = trips.map(tr => `<option value="${tr.id}">${esc(tr.name)}</option>`).join('');
+            sel.value = currentTripId;
+            sel.style.display = trips.length ? '' : 'none';
+            document.getElementById('editTripBtn').style.display = trips.length ? '' : 'none';
+
+            const tr = currentTrip();
+            if (!tr) {
+                document.getElementById('tripSummary').textContent = '';
+                empty.innerHTML = `<p class="empty-note">${t('noTrips')}</p>`;
+                content.innerHTML = '';
+                return;
+            }
+            empty.innerHTML = '';
+            const prep = tr.items.filter(x => !x.done).sort(byDate);
+            const ready = tr.items.filter(x => x.done).sort(byDate);
+            const books = tr.bookings.slice().sort(byDate);
+            document.getElementById('tripSummary').textContent = t('tripSummary')
+                .replace('{p}', prep.length).replace('{l}', ready.length).replace('{b}', books.length);
+
+            const range = [tr.startDate, tr.endDate].filter(Boolean).join(' → ');
+            const itemRow = it => `
+                <div class="todo-item${it.done ? ' done' : ''}">
+                    <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleTripItem('${it.id}')">
+                    <div class="txt">${esc(it.text)}${it.date ? `<br><small>${esc(it.date)}</small>` : ''}</div>
+                    <button class="btn-small btn-edit" onclick="editTripItem('${it.id}')">${t('edit')}</button>
+                    <button class="btn-small" onclick="deleteTripItem('${it.id}')">X</button>
+                </div>`;
+            const bookingRow = b => {
+                const details = [b.date ? esc(b.date) : '', b.code ? `${t('bookingCode')}: ${esc(b.code)}` : '', b.notes ? esc(b.notes) : ''].filter(Boolean).join(' · ');
+                return `
+                <div class="todo-item booking">
+                    <div class="txt"><strong>${t('bType_' + b.type)}</strong>: ${esc(b.title)}${details ? `<br><small>${details}</small>` : ''}</div>
+                    <button class="btn-small btn-edit" onclick="editBooking('${b.id}')">${t('edit')}</button>
+                    <button class="btn-small" onclick="deleteBooking('${b.id}')">X</button>
+                </div>`;
+            };
+
+            content.innerHTML = `
+                <div class="card trip-info"><strong>${esc(tr.name)}</strong>${range ? `<br><small>${esc(range)}</small>` : ''}</div>
+                <div class="section">
+                    <h2>${t('tripPrepare')}</h2>
+                    <button class="add-btn" onclick="openTripItem()">${t('addPrepare')}</button>
+                    ${prep.length ? prep.map(itemRow).join('') : `<p class="empty-note">${t('noPrepare')}</p>`}
+                </div>
+                <div class="section">
+                    <h2>${t('tripReady')}</h2>
+                    ${ready.length ? ready.map(itemRow).join('') : `<p class="empty-note">${t('noReady')}</p>`}
+                </div>
+                <div class="section">
+                    <h2>${t('tripBookings')}</h2>
+                    <button class="add-btn" onclick="openBooking()">${t('addBooking')}</button>
+                    ${books.length ? books.map(bookingRow).join('') : `<p class="empty-note">${t('noBookings')}</p>`}
+                </div>`;
+        }
+
+        // Trip selector and trip form (name + dates)
+        document.getElementById('tripSelect').addEventListener('change', e => {
+            currentTripId = e.target.value;
+            saveTrips(); renderTrips();
+        });
+        document.getElementById('closeTripForm').addEventListener('click', () => tripFormModal.classList.remove('active'));
+        document.getElementById('newTripBtn').addEventListener('click', () => {
+            document.getElementById('tripEditId').value = '';
+            document.getElementById('tripName').value = '';
+            document.getElementById('tripStart').value = '';
+            document.getElementById('tripEnd').value = '';
+            document.getElementById('tripFormTitle').textContent = t('newTrip').replace(/^\+\s*/, '');
+            document.getElementById('deleteTripBtn').style.display = 'none';
+            setBack(tripFormModal, null);
+            tripFormModal.classList.add('active');
+        });
+        document.getElementById('editTripBtn').addEventListener('click', () => {
+            const tr = currentTrip();
+            if (!tr) return;
+            document.getElementById('tripEditId').value = tr.id;
+            document.getElementById('tripName').value = tr.name;
+            document.getElementById('tripStart').value = tr.startDate || '';
+            document.getElementById('tripEnd').value = tr.endDate || '';
+            document.getElementById('tripFormTitle').textContent = t('editTrip');
+            document.getElementById('deleteTripBtn').style.display = '';
+            setBack(tripFormModal, null);
+            tripFormModal.classList.add('active');
+        });
+        document.getElementById('tripForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const editId = document.getElementById('tripEditId').value;
+            const name = document.getElementById('tripName').value.trim();
+            const startDate = document.getElementById('tripStart').value;
+            const endDate = document.getElementById('tripEnd').value;
+            if (!name) return;
+            if (editId) {
+                const tr = trips.find(x => x.id == editId);
+                if (tr) Object.assign(tr, { name, startDate, endDate });
+            } else {
+                const tr = { id: Date.now(), name, startDate, endDate, items: [], bookings: [] };
+                trips.push(tr);
+                currentTripId = tr.id;
+            }
+            saveTrips();
+            tripFormModal.classList.remove('active');
+            renderTrips();
+        });
+        document.getElementById('deleteTripBtn').addEventListener('click', () => {
+            const id = document.getElementById('tripEditId').value;
+            if (!trips.some(x => x.id == id)) return;
+            if (!confirm(t('confirmDeleteTrip'))) return;
+            trips = trips.filter(x => x.id != id);
+            if (currentTripId == id) currentTripId = trips.length ? trips[0].id : '';
+            saveTrips();
+            tripFormModal.classList.remove('active');
+            renderTrips();
+        });
+
+        // "Por preparar" / "Listo" items
+        document.getElementById('closeTripItem').addEventListener('click', () => tripItemModal.classList.remove('active'));
+        window.openTripItem = function() {
+            document.getElementById('tripItemEditId').value = '';
+            document.getElementById('tripItemText').value = '';
+            document.getElementById('tripItemDate').value = '';
+            document.getElementById('tripItemTitle').textContent = t('newItem');
+            setBack(tripItemModal, null);
+            tripItemModal.classList.add('active');
+        };
+        window.editTripItem = function(id) {
+            const it = currentTrip()?.items.find(x => x.id == id);
+            if (!it) return;
+            document.getElementById('tripItemEditId').value = it.id;
+            document.getElementById('tripItemText').value = it.text;
+            document.getElementById('tripItemDate').value = it.date || '';
+            document.getElementById('tripItemTitle').textContent = t('editItem');
+            setBack(tripItemModal, null);
+            tripItemModal.classList.add('active');
+        };
+        window.toggleTripItem = function(id) {
+            const it = currentTrip()?.items.find(x => x.id == id);
+            if (!it) return;
+            it.done = !it.done;
+            saveTrips(); renderTrips();
+        };
+        window.deleteTripItem = function(id) {
+            const tr = currentTrip();
+            if (!tr) return;
+            tr.items = tr.items.filter(x => x.id != id);
+            saveTrips(); renderTrips();
+        };
+        document.getElementById('tripItemForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const tr = currentTrip();
+            const editId = document.getElementById('tripItemEditId').value;
+            const text = document.getElementById('tripItemText').value.trim();
+            const date = document.getElementById('tripItemDate').value;
+            if (!tr || !text) return;
+            if (editId) {
+                const it = tr.items.find(x => x.id == editId);
+                if (it) { it.text = text; it.date = date; }
+            } else {
+                tr.items.push({ id: Date.now(), text, date, done: false });
+            }
+            saveTrips();
+            tripItemModal.classList.remove('active');
+            renderTrips();
+        });
+
+        // Tickets, hotels, reservations
+        document.getElementById('closeBooking').addEventListener('click', () => bookingModal.classList.remove('active'));
+        window.openBooking = function() {
+            document.getElementById('bookingEditId').value = '';
+            document.getElementById('bookingType').value = 'flight';
+            document.getElementById('bookingTitle').value = '';
+            document.getElementById('bookingCode').value = '';
+            document.getElementById('bookingDate').value = '';
+            document.getElementById('bookingNotes').value = '';
+            document.getElementById('bookingTitleHead').textContent = t('newBooking');
+            setBack(bookingModal, null);
+            bookingModal.classList.add('active');
+        };
+        window.editBooking = function(id) {
+            const b = currentTrip()?.bookings.find(x => x.id == id);
+            if (!b) return;
+            document.getElementById('bookingEditId').value = b.id;
+            document.getElementById('bookingType').value = b.type;
+            document.getElementById('bookingTitle').value = b.title;
+            document.getElementById('bookingCode').value = b.code || '';
+            document.getElementById('bookingDate').value = b.date || '';
+            document.getElementById('bookingNotes').value = b.notes || '';
+            document.getElementById('bookingTitleHead').textContent = t('editBooking');
+            setBack(bookingModal, null);
+            bookingModal.classList.add('active');
+        };
+        window.deleteBooking = function(id) {
+            const tr = currentTrip();
+            if (!tr) return;
+            tr.bookings = tr.bookings.filter(x => x.id != id);
+            saveTrips(); renderTrips();
+        };
+        document.getElementById('bookingForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const tr = currentTrip();
+            if (!tr) return;
+            const editId = document.getElementById('bookingEditId').value;
+            const data = {
+                type: document.getElementById('bookingType').value,
+                title: document.getElementById('bookingTitle').value.trim(),
+                code: document.getElementById('bookingCode').value.trim(),
+                date: document.getElementById('bookingDate').value,
+                notes: document.getElementById('bookingNotes').value.trim()
+            };
+            if (!data.title) return;
+            if (editId) {
+                const b = tr.bookings.find(x => x.id == editId);
+                if (b) Object.assign(b, data);
+            } else {
+                tr.bookings.push({ id: Date.now(), ...data });
+            }
+            saveTrips();
+            bookingModal.classList.remove('active');
+            renderTrips();
         });
 
         // Welcome screen: shown once. The user picks the language here, from the first minute.
