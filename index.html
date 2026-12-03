@@ -387,6 +387,26 @@
             </div>
         </div>
 
+    <!-- Modal gasto del viaje -->
+        <div id="tripExpenseModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeTripExpense">&times;</span>
+                <h2 id="tripExpenseTitle"></h2>
+                <form id="tripExpenseForm">
+                    <input type="hidden" id="tripExpenseEditId">
+                    <label id="labelTripAmount"></label>
+                    <input type="number" id="tripExpenseAmount" step="0.01" min="0" required>
+                    <label id="labelTripCategory"></label>
+                    <select id="tripExpenseCategory"></select>
+                    <label id="labelTripDescription"></label>
+                    <input type="text" id="tripExpenseDesc">
+                    <label id="labelTripDate"></label>
+                    <input type="date" id="tripExpenseDate" required>
+                    <button type="submit" id="saveTripExpenseBtn"></button>
+                </form>
+            </div>
+        </div>
+
     <!-- Modal pasaje o reserva -->
         <div id="bookingModal" class="modal">
             <div class="modal-content">
@@ -461,6 +481,7 @@
                 home: "Home", todos: "To-dos", addTodo: "+ Add to-do", newTodo: "New to-do", editTodo: "Edit to-do", todoTask: "Task", todoDateLabel: "Date (optional)", noTodos: "No to-dos yet", todoSummary: "{p} pending · {d} done",
                 tripsTitle: "Trips", newTrip: "+ New trip", editTrip: "Edit trip", tripName: "Trip name", tripStart: "Start date", tripEnd: "End date", noTrips: "No trips yet. Create your first one.", tripSummary: "{p} to prepare · {l} ready · {b} bookings", tripPrepare: "To prepare", tripReady: "Ready", tripBookings: "Tickets and bookings", addPrepare: "+ Add item", addBooking: "+ Add ticket or booking", noPrepare: "Nothing to prepare", noReady: "Nothing ready yet", noBookings: "No tickets or bookings yet", itemText: "What to prepare", newItem: "New item", editItem: "Edit item", bookingTitle: "Title", bookingType: "Type", bookingCode: "Confirmation code", bookingDate: "Date and time", bookingNotes: "Notes", newBooking: "New ticket or booking", editBooking: "Edit ticket or booking", bType_flight: "Flight", bType_train: "Train", bType_hotel: "Hotel", bType_car: "Car rental", bType_tour: "Tour", bType_ticket: "Tickets", bType_other: "Other", deleteTrip: "Delete trip", confirmDeleteTrip: "Delete this trip and everything in it?",
                 bType_bus: "Bus",
+                tripExpenses: "Trip expenses", addTripExpense: "+ Add expense", noTripExpenses: "No expenses yet", tripSpent: "Spent", newTripExpense: "New expense", editTripExpense: "Edit expense", tripAmount: "Amount", tripCategory: "Category", tripDescription: "Description", tripDate: "Date",
                 bookingFile: "Attach PDF", viewPdf: "View PDF", removePdf: "Remove PDF", pdfTooBig: "The PDF is larger than 10 MB", pdfError: "Could not open the PDF",
                 incomeCategories: ["Salary","Sales","Dividends","Freelance","Gift","Interest","Other"],
                 expenseCategories: ["Groceries","Health","Transport","Fuel","Food","Entertainment","Bills","Home","Clothing","Education","Other"],
@@ -495,6 +516,7 @@
                 home: "Inicio", todos: "Pendientes", addTodo: "+ Agregar pendiente", newTodo: "Nuevo pendiente", editTodo: "Editar pendiente", todoTask: "Tarea", todoDateLabel: "Fecha (opcional)", noTodos: "No hay pendientes", todoSummary: "{p} por hacer · {d} hechos",
                 tripsTitle: "Viajes", newTrip: "+ Nuevo viaje", editTrip: "Editar viaje", tripName: "Nombre del viaje", tripStart: "Fecha de inicio", tripEnd: "Fecha de fin", noTrips: "Aún no hay viajes. Crea el primero.", tripSummary: "{p} por preparar · {l} listos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Listo", tripBookings: "Pasajes y reservas", addPrepare: "+ Agregar", addBooking: "+ Agregar pasaje o reserva", noPrepare: "Nada pendiente por preparar", noReady: "Todavía nada listo", noBookings: "Sin pasajes ni reservas", itemText: "Qué preparar", newItem: "Nuevo elemento", editItem: "Editar elemento", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código de reserva", bookingDate: "Fecha y hora", bookingNotes: "Notas", newBooking: "Nuevo pasaje o reserva", editBooking: "Editar pasaje o reserva", bType_flight: "Vuelo", bType_train: "Tren", bType_hotel: "Hotel", bType_car: "Auto de alquiler", bType_tour: "Tour", bType_ticket: "Entradas", bType_other: "Otro", deleteTrip: "Eliminar viaje", confirmDeleteTrip: "¿Eliminar este viaje y todo lo que contiene?",
                 bType_bus: "Bus",
+                tripExpenses: "Gastos del viaje", addTripExpense: "+ Agregar gasto", noTripExpenses: "Sin gastos todavía", tripSpent: "Gastado", newTripExpense: "Nuevo gasto", editTripExpense: "Editar gasto", tripAmount: "Monto", tripCategory: "Categoría", tripDescription: "Descripción", tripDate: "Fecha",
                 bookingFile: "Adjuntar PDF", viewPdf: "Ver PDF", removePdf: "Quitar PDF", pdfTooBig: "El PDF supera los 10 MB", pdfError: "No se pudo abrir el PDF",
                 incomeCategories: ["Salario","Venta","Dividendo","Freelance","Regalo","Intereses","Otros"],
                 expenseCategories: ["Mercado","Salud","Transporte","Combustible","Comida","Entretenimiento","Servicios","Hogar","Ropa","Educación","Otros"],
@@ -529,6 +551,7 @@
                 home: "Início", todos: "Pendentes", addTodo: "+ Adicionar pendente", newTodo: "Novo pendente", editTodo: "Editar pendente", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Sem pendentes", todoSummary: "{p} por fazer · {d} feitos",
                 tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} por preparar · {l} prontos · {b} reservas", tripPrepare: "Por preparar", tripReady: "Pronto", tripBookings: "Bilhetes e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar bilhete ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem bilhetes nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Novo bilhete ou reserva", editBooking: "Editar bilhete ou reserva", bType_flight: "Voo", bType_train: "Comboio", bType_hotel: "Hotel", bType_car: "Aluguer de carro", bType_tour: "Visita guiada", bType_ticket: "Bilhetes", bType_other: "Outro", deleteTrip: "Eliminar viagem", confirmDeleteTrip: "Eliminar esta viagem e tudo o que contém?",
                 bType_bus: "Autocarro",
+                tripExpenses: "Despesas da viagem", addTripExpense: "+ Adicionar despesa", noTripExpenses: "Ainda sem despesas", tripSpent: "Gasto", newTripExpense: "Nova despesa", editTripExpense: "Editar despesa", tripAmount: "Valor", tripCategory: "Categoria", tripDescription: "Descrição", tripDate: "Data",
                 bookingFile: "Anexar PDF", viewPdf: "Ver PDF", removePdf: "Remover PDF", pdfTooBig: "O PDF tem mais de 10 MB", pdfError: "Não foi possível abrir o PDF",
                 incomeCategories: ["Salário","Venda","Dividendos","Trabalho freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Supermercado","Saúde","Transportes","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
@@ -563,6 +586,7 @@
                 home: "Início", todos: "Pendências", addTodo: "+ Adicionar pendência", newTodo: "Nova pendência", editTodo: "Editar pendência", todoTask: "Tarefa", todoDateLabel: "Data (opcional)", noTodos: "Nenhuma pendência", todoSummary: "{p} a fazer · {d} feitas",
                 tripsTitle: "Viagens", newTrip: "+ Nova viagem", editTrip: "Editar viagem", tripName: "Nome da viagem", tripStart: "Data de início", tripEnd: "Data de fim", noTrips: "Ainda não há viagens. Crie a primeira.", tripSummary: "{p} para preparar · {l} prontos · {b} reservas", tripPrepare: "Para preparar", tripReady: "Pronto", tripBookings: "Passagens e reservas", addPrepare: "+ Adicionar", addBooking: "+ Adicionar passagem ou reserva", noPrepare: "Nada pendente para preparar", noReady: "Ainda nada pronto", noBookings: "Sem passagens nem reservas", itemText: "O que preparar", newItem: "Novo item", editItem: "Editar item", bookingTitle: "Título", bookingType: "Tipo", bookingCode: "Código da reserva", bookingDate: "Data e hora", bookingNotes: "Notas", newBooking: "Nova passagem ou reserva", editBooking: "Editar passagem ou reserva", bType_flight: "Voo", bType_train: "Trem", bType_hotel: "Hotel", bType_car: "Aluguel de carro", bType_tour: "Passeio", bType_ticket: "Ingressos", bType_other: "Outro", deleteTrip: "Excluir viagem", confirmDeleteTrip: "Excluir esta viagem e tudo o que ela contém?",
                 bType_bus: "Ônibus",
+                tripExpenses: "Gastos da viagem", addTripExpense: "+ Adicionar gasto", noTripExpenses: "Ainda sem gastos", tripSpent: "Gasto", newTripExpense: "Novo gasto", editTripExpense: "Editar gasto", tripAmount: "Valor", tripCategory: "Categoria", tripDescription: "Descrição", tripDate: "Data",
                 bookingFile: "Anexar PDF", viewPdf: "Ver PDF", removePdf: "Remover PDF", pdfTooBig: "O PDF tem mais de 10 MB", pdfError: "Não foi possível abrir o PDF",
                 incomeCategories: ["Salário","Venda","Dividendos","Freelance","Presente","Juros","Outros"],
                 expenseCategories: ["Mercado","Saúde","Transporte","Combustível","Alimentação","Entretenimento","Serviços","Casa","Roupa","Educação","Outros"],
@@ -597,6 +621,7 @@
                 home: "Accueil", todos: "À faire", addTodo: "+ Ajouter une tâche", newTodo: "Nouvelle tâche", editTodo: "Modifier la tâche", todoTask: "Tâche", todoDateLabel: "Date (facultatif)", noTodos: "Aucune tâche", todoSummary: "{p} à faire · {d} faites",
                 tripsTitle: "Voyages", newTrip: "+ Nouveau voyage", editTrip: "Modifier le voyage", tripName: "Nom du voyage", tripStart: "Date de début", tripEnd: "Date de fin", noTrips: "Aucun voyage pour l'instant. Créez le premier.", tripSummary: "{p} à préparer · {l} prêts · {b} réservations", tripPrepare: "À préparer", tripReady: "Prêt", tripBookings: "Billets et réservations", addPrepare: "+ Ajouter", addBooking: "+ Ajouter un billet ou une réservation", noPrepare: "Rien à préparer", noReady: "Rien de prêt pour l'instant", noBookings: "Aucun billet ni réservation", itemText: "Quoi préparer", newItem: "Nouvel élément", editItem: "Modifier l'élément", bookingTitle: "Titre", bookingType: "Type", bookingCode: "Code de réservation", bookingDate: "Date et heure", bookingNotes: "Notes", newBooking: "Nouveau billet ou réservation", editBooking: "Modifier le billet ou la réservation", bType_flight: "Vol", bType_train: "Train", bType_hotel: "Hôtel", bType_car: "Location de voiture", bType_tour: "Visite guidée", bType_ticket: "Billets", bType_other: "Autre", deleteTrip: "Supprimer le voyage", confirmDeleteTrip: "Supprimer ce voyage et tout son contenu ?",
                 bType_bus: "Bus",
+                tripExpenses: "Dépenses du voyage", addTripExpense: "+ Ajouter une dépense", noTripExpenses: "Aucune dépense pour l'instant", tripSpent: "Dépensé", newTripExpense: "Nouvelle dépense", editTripExpense: "Modifier la dépense", tripAmount: "Montant", tripCategory: "Catégorie", tripDescription: "Description", tripDate: "Date",
                 bookingFile: "Joindre un PDF", viewPdf: "Voir le PDF", removePdf: "Retirer le PDF", pdfTooBig: "Le PDF dépasse 10 Mo", pdfError: "Impossible d'ouvrir le PDF",
                 incomeCategories: ["Salaire","Vente","Dividendes","Freelance","Cadeau","Intérêts","Autre"],
                 expenseCategories: ["Courses","Santé","Transport","Carburant","Restauration","Loisirs","Services","Maison","Vêtements","Éducation","Autre"],
@@ -631,6 +656,7 @@
                 home: "Home", todos: "Da fare", addTodo: "+ Aggiungi attività", newTodo: "Nuova attività", editTodo: "Modifica attività", todoTask: "Attività", todoDateLabel: "Data (facoltativo)", noTodos: "Nessuna attività", todoSummary: "{p} da fare · {d} fatte",
                 tripsTitle: "Viaggi", newTrip: "+ Nuovo viaggio", editTrip: "Modifica viaggio", tripName: "Nome del viaggio", tripStart: "Data di inizio", tripEnd: "Data di fine", noTrips: "Nessun viaggio ancora. Creane uno.", tripSummary: "{p} da preparare · {l} pronti · {b} prenotazioni", tripPrepare: "Da preparare", tripReady: "Pronto", tripBookings: "Biglietti e prenotazioni", addPrepare: "+ Aggiungi", addBooking: "+ Aggiungi biglietto o prenotazione", noPrepare: "Niente da preparare", noReady: "Ancora niente di pronto", noBookings: "Nessun biglietto o prenotazione", itemText: "Cosa preparare", newItem: "Nuovo elemento", editItem: "Modifica elemento", bookingTitle: "Titolo", bookingType: "Tipo", bookingCode: "Codice di prenotazione", bookingDate: "Data e ora", bookingNotes: "Note", newBooking: "Nuovo biglietto o prenotazione", editBooking: "Modifica biglietto o prenotazione", bType_flight: "Volo", bType_train: "Treno", bType_hotel: "Hotel", bType_car: "Noleggio auto", bType_tour: "Tour", bType_ticket: "Biglietti", bType_other: "Altro", deleteTrip: "Elimina viaggio", confirmDeleteTrip: "Eliminare questo viaggio e tutto il suo contenuto?",
                 bType_bus: "Bus",
+                tripExpenses: "Spese del viaggio", addTripExpense: "+ Aggiungi spesa", noTripExpenses: "Nessuna spesa ancora", tripSpent: "Speso", newTripExpense: "Nuova spesa", editTripExpense: "Modifica spesa", tripAmount: "Importo", tripCategory: "Categoria", tripDescription: "Descrizione", tripDate: "Data",
                 bookingFile: "Allega PDF", viewPdf: "Visualizza PDF", removePdf: "Rimuovi PDF", pdfTooBig: "Il PDF supera i 10 MB", pdfError: "Impossibile aprire il PDF",
                 incomeCategories: ["Stipendio","Vendita","Dividendi","Freelance","Regalo","Interessi","Altro"],
                 expenseCategories: ["Spesa","Salute","Trasporti","Carburante","Cibo","Intrattenimento","Servizi","Casa","Abbigliamento","Istruzione","Altro"],
@@ -760,6 +786,12 @@
             document.getElementById('labelBookingDate').textContent = t('bookingDate');
             document.getElementById('labelBookingNotes').textContent = t('bookingNotes');
             document.getElementById('saveBookingBtn').textContent = t('save');
+            document.getElementById('tripExpenseCategory').innerHTML = t('expenseCategories').map((c, i) => `<option value="${i}">${c}</option>`).join('');
+            document.getElementById('labelTripAmount').textContent = t('tripAmount');
+            document.getElementById('labelTripCategory').textContent = t('tripCategory');
+            document.getElementById('labelTripDescription').textContent = t('tripDescription');
+            document.getElementById('labelTripDate').textContent = t('tripDate');
+            document.getElementById('saveTripExpenseBtn').textContent = t('save');
             document.getElementById('labelBookingFile').textContent = t('bookingFile');
             document.getElementById('removePdfBtn').textContent = t('removePdf');
             document.getElementById('exportBtn').textContent = t('exportData');
@@ -1513,6 +1545,17 @@
             const prep = tr.items.filter(x => !x.done).sort(byDate);
             const ready = tr.items.filter(x => x.done).sort(byDate);
             const books = tr.bookings.slice().sort(byDate);
+            const exps = tripExpenses(tr).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id - a.id));
+            const expTotal = exps.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+            const expenseRow = e => {
+                const cat = t('expenseCategories')[e.category] || '';
+                return `
+                <div class="todo-item">
+                    <div class="txt"><strong>${formatCurrency(Number(e.amount))}</strong> · ${esc(cat)}${e.description ? `: ${esc(e.description)}` : ''}<br><small>${esc(e.date || '')}</small></div>
+                    <button class="btn-small btn-edit" onclick="editTripExpense('${e.id}')">${t('edit')}</button>
+                    <button class="btn-small" onclick="deleteTripExpense('${e.id}')">X</button>
+                </div>`;
+            };
             document.getElementById('tripSummary').textContent = t('tripSummary')
                 .replace('{p}', prep.length).replace('{l}', ready.length).replace('{b}', books.length);
 
@@ -1550,6 +1593,12 @@
                     <h2>${t('tripBookings')}</h2>
                     <button class="add-btn" onclick="openBooking()">${t('addBooking')}</button>
                     ${books.length ? books.map(bookingRow).join('') : `<p class="empty-note">${t('noBookings')}</p>`}
+                </div>
+                <div class="section">
+                    <h2>${t('tripExpenses')}</h2>
+                    <div class="card trip-info"><small>${t('tripSpent')}</small><br><strong>${formatCurrency(expTotal)}</strong></div>
+                    <button class="add-btn" onclick="openTripExpense()">${t('addTripExpense')}</button>
+                    ${exps.length ? exps.map(expenseRow).join('') : `<p class="empty-note">${t('noTripExpenses')}</p>`}
                 </div>`;
         }
 
@@ -1660,6 +1709,54 @@
             }
             saveTrips();
             tripItemModal.classList.remove('active');
+            renderTrips();
+        });
+
+        // Trip expenses (kept per trip, separate from the monthly balance)
+        const tripExpenseModal = document.getElementById('tripExpenseModal');
+        function tripExpenses(tr) { return tr.expenses || (tr.expenses = []); }
+        document.getElementById('closeTripExpense').addEventListener('click', () => tripExpenseModal.classList.remove('active'));
+        function openTripExpenseForm(e) {
+            const now = new Date();
+            document.getElementById('tripExpenseEditId').value = e ? e.id : '';
+            document.getElementById('tripExpenseAmount').value = e ? e.amount : '';
+            document.getElementById('tripExpenseCategory').value = e ? e.category : 0;
+            document.getElementById('tripExpenseDesc').value = e ? (e.description || '') : '';
+            document.getElementById('tripExpenseDate').value = e ? e.date : localDateStr(now.getFullYear(), now.getMonth(), now.getDate());
+            document.getElementById('tripExpenseTitle').textContent = t(e ? 'editTripExpense' : 'newTripExpense');
+            setBack(tripExpenseModal, null);
+            tripExpenseModal.classList.add('active');
+        }
+        window.openTripExpense = () => openTripExpenseForm(null);
+        window.editTripExpense = function(id) {
+            const tr = currentTrip();
+            const e = tr && tripExpenses(tr).find(x => x.id == id);
+            if (e) openTripExpenseForm(e);
+        };
+        window.deleteTripExpense = function(id) {
+            const tr = currentTrip();
+            if (!tr) return;
+            tr.expenses = tripExpenses(tr).filter(x => x.id != id);
+            saveTrips(); renderTrips();
+        };
+        document.getElementById('tripExpenseForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const tr = currentTrip();
+            if (!tr) return;
+            const editId = document.getElementById('tripExpenseEditId').value;
+            const data = {
+                amount: Number(document.getElementById('tripExpenseAmount').value),
+                category: Number(document.getElementById('tripExpenseCategory').value),
+                description: document.getElementById('tripExpenseDesc').value.trim(),
+                date: document.getElementById('tripExpenseDate').value
+            };
+            if (!(data.amount > 0) || !data.date) return;
+            const list = tripExpenses(tr);
+            const item = editId ? list.find(x => x.id == editId) : null;
+            if (item) Object.assign(item, data);
+            else list.push({ id: Date.now(), ...data });
+            saveTrips();
+            tripExpenseModal.classList.remove('active');
             renderTrips();
         });
 
